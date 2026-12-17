@@ -1,0 +1,203 @@
+/*
+ * SGT Design Foundation
+ * Tokens semânticos compartilhados pelos temas claro e escuro.
+ * Componentes e páginas serão migrados gradualmente para estes tokens.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Superfícies */
+  --sgt-color-canvas: #f4f5f2;
+  --sgt-color-surface: #ffffff;
+  --sgt-color-surface-raised: #ffffff;
+  --sgt-color-surface-muted: #eef0ed;
+  --sgt-color-surface-hover: #e9eeed;
+
+  /* Conteúdo */
+  --sgt-color-text: #202a33;
+  --sgt-color-text-secondary: #586571;
+  --sgt-color-text-muted: #78838c;
+  --sgt-color-text-inverse: #ffffff;
+
+  /* Identidade */
+  --sgt-color-primary: #496f91;
+  --sgt-color-primary-hover: #385d7e;
+  --sgt-color-primary-soft: #e8eff5;
+  --sgt-color-accent: #568b83;
+  --sgt-color-accent-soft: #e8f1ed;
+
+  /* Estados */
+  --sgt-color-success: #39785e;
+  --sgt-color-success-soft: #e8f2ec;
+  --sgt-color-warning: #9a7135;
+  --sgt-color-warning-soft: #f5efe3;
+  --sgt-color-danger: #ad5558;
+  --sgt-color-danger-soft: #f7eaea;
+  --sgt-color-info: #496f91;
+  --sgt-color-info-soft: #e8eff5;
+
+  /* Estrutura */
+  --sgt-color-border: #dfe4e1;
+  --sgt-color-border-strong: #cbd4d0;
+  --sgt-color-focus: #6d9bc0;
+
+  /* Tipografia */
+  --sgt-font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sgt-font-size-xs: 0.75rem;
+  --sgt-font-size-sm: 0.875rem;
+  --sgt-font-size-md: 1rem;
+  --sgt-font-size-lg: 1.125rem;
+  --sgt-font-size-xl: 1.375rem;
+  --sgt-font-size-2xl: clamp(1.65rem, 3vw, 2rem);
+  --sgt-line-height: 1.5;
+  --sgt-line-height-tight: 1.2;
+
+  /* Espaçamento — escala base de 4px */
+  --sgt-space-1: 0.25rem;
+  --sgt-space-2: 0.5rem;
+  --sgt-space-3: 0.75rem;
+  --sgt-space-4: 1rem;
+  --sgt-space-5: 1.25rem;
+  --sgt-space-6: 1.5rem;
+  --sgt-space-8: 2rem;
+  --sgt-space-10: 2.5rem;
+  --sgt-space-12: 3rem;
+
+  /* Formas e profundidade */
+  --sgt-radius-sm: 0.5rem;
+  --sgt-radius-md: 0.75rem;
+  --sgt-radius-lg: 1rem;
+  --sgt-radius-xl: 1.25rem;
+  --sgt-radius-pill: 999px;
+  --sgt-shadow-sm: 0 1px 2px rgb(28 42 48 / 5%);
+  --sgt-shadow-md: 0 6px 20px rgb(28 42 48 / 7%);
+  --sgt-shadow-lg: 0 14px 36px rgb(28 42 48 / 10%);
+
+  /* Interação e layout */
+  --sgt-motion-fast: 140ms;
+  --sgt-motion-normal: 200ms;
+  --sgt-motion-slow: 280ms;
+  --sgt-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --sgt-content-width: 1280px;
+  --sgt-control-height: 44px;
+  --sgt-touch-target: 44px;
+
+  /* Compatibilidade temporária com estilos existentes */
+  --sgt-bg: var(--sgt-color-canvas);
+  --sgt-surface: var(--sgt-color-surface);
+  --sgt-surface-soft: var(--sgt-color-surface-muted);
+  --sgt-text: var(--sgt-color-text);
+  --sgt-muted: var(--sgt-color-text-secondary);
+  --sgt-border: var(--sgt-color-border);
+  --sgt-primary: var(--sgt-color-primary);
+  --sgt-primary-strong: var(--sgt-color-primary-hover);
+  --sgt-accent: var(--sgt-color-accent);
+  --sgt-accent-soft: var(--sgt-color-accent-soft);
+  --sgt-danger: var(--sgt-color-danger);
+  --sgt-shadow: var(--sgt-shadow-md);
+  --sgt-radius: var(--sgt-radius-lg);
+
+  --bg-main: var(--sgt-color-canvas);
+  --card-bg: var(--sgt-color-surface);
+  --primary: var(--sgt-color-primary);
+  --primary-hover: var(--sgt-color-primary-hover);
+  --accent-teal: var(--sgt-color-accent);
+  --text-title: var(--sgt-color-text);
+  --text-body: var(--sgt-color-text-secondary);
+  --text-muted: var(--sgt-color-text-muted);
+  --border-color: var(--sgt-color-border);
+}
+
+html[data-theme="escuro"] {
+  color-scheme: dark;
+
+  --sgt-color-canvas: #1c2229;
+  --sgt-color-surface: #242c34;
+  --sgt-color-surface-raised: #2b343d;
+  --sgt-color-surface-muted: #202830;
+  --sgt-color-surface-hover: #303b44;
+
+  --sgt-color-text: #edf0f2;
+  --sgt-color-text-secondary: #c0c9cf;
+  --sgt-color-text-muted: #98a5ad;
+  --sgt-color-text-inverse: #202a33;
+
+  --sgt-color-primary: #91b5d4;
+  --sgt-color-primary-hover: #a8c7e0;
+  --sgt-color-primary-soft: #2c3d4c;
+  --sgt-color-accent: #91c0b4;
+  --sgt-color-accent-soft: #2b3d3a;
+
+  --sgt-color-success: #91c5a7;
+  --sgt-color-success-soft: #293d34;
+  --sgt-color-warning: #d7b77d;
+  --sgt-color-warning-soft: #40382b;
+  --sgt-color-danger: #e19a9b;
+  --sgt-color-danger-soft: #432f33;
+  --sgt-color-info: #91b5d4;
+  --sgt-color-info-soft: #2c3d4c;
+
+  --sgt-color-border: #39454e;
+  --sgt-color-border-strong: #4a5963;
+  --sgt-color-focus: #91b5d4;
+
+  --sgt-shadow-sm: 0 1px 2px rgb(0 0 0 / 16%);
+  --sgt-shadow-md: 0 6px 20px rgb(0 0 0 / 18%);
+  --sgt-shadow-lg: 0 14px 36px rgb(0 0 0 / 24%);
+}
+
+/* Base compartilhada: sem impor layouts específicos das páginas. */
+html {
+  background: var(--sgt-color-canvas);
+  color: var(--sgt-color-text);
+  font-family: var(--sgt-font-sans);
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--sgt-color-canvas);
+  color: var(--sgt-color-text);
+  font-family: var(--sgt-font-sans);
+  line-height: var(--sgt-line-height);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(button, a, input, select, textarea, [role="button"]):focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--sgt-color-focus) 55%, transparent);
+  outline-offset: 2px;
+}
+
+::selection {
+  color: var(--sgt-color-text);
+  background: color-mix(in srgb, var(--sgt-color-primary) 24%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
