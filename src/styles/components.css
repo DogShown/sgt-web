@@ -1,0 +1,247 @@
+/*
+ * SGT Component Foundation
+ * Classes reutilizáveis para os componentes básicos da interface.
+ * Use estas classes nas migrações graduais das páginas.
+ */
+
+/* Botões */
+.sgt-button {
+  --sgt-button-bg: transparent;
+  --sgt-button-color: var(--sgt-color-text);
+  --sgt-button-border: transparent;
+  min-height: var(--sgt-control-height);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sgt-space-2);
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--sgt-button-border);
+  border-radius: var(--sgt-radius-md);
+  color: var(--sgt-button-color);
+  background: var(--sgt-button-bg);
+  font: inherit;
+  font-size: var(--sgt-font-size-sm);
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    color var(--sgt-motion-fast) var(--sgt-ease-standard),
+    background-color var(--sgt-motion-fast) var(--sgt-ease-standard),
+    border-color var(--sgt-motion-fast) var(--sgt-ease-standard),
+    box-shadow var(--sgt-motion-fast) var(--sgt-ease-standard),
+    transform var(--sgt-motion-fast) var(--sgt-ease-standard);
+}
+.sgt-button:hover:not(:disabled) { transform: translateY(-1px); }
+.sgt-button:active:not(:disabled) { transform: translateY(0); }
+.sgt-button:disabled,
+.sgt-button[aria-disabled="true"] {
+  opacity: .52;
+  cursor: not-allowed;
+  transform: none;
+}
+.sgt-button--primary {
+  --sgt-button-bg: var(--sgt-color-primary);
+  --sgt-button-color: #fff;
+  --sgt-button-border: var(--sgt-color-primary);
+}
+.sgt-button--primary:hover:not(:disabled) {
+  --sgt-button-bg: var(--sgt-color-primary-hover);
+  --sgt-button-border: var(--sgt-color-primary-hover);
+}
+html[data-theme="escuro"] .sgt-button--primary { --sgt-button-color: #18232b; }
+.sgt-button--secondary {
+  --sgt-button-bg: var(--sgt-color-surface);
+  --sgt-button-color: var(--sgt-color-text);
+  --sgt-button-border: var(--sgt-color-border-strong);
+}
+.sgt-button--secondary:hover:not(:disabled) {
+  --sgt-button-bg: var(--sgt-color-surface-hover);
+  --sgt-button-border: var(--sgt-color-primary);
+}
+.sgt-button--ghost {
+  --sgt-button-color: var(--sgt-color-text-secondary);
+}
+.sgt-button--ghost:hover:not(:disabled) {
+  --sgt-button-bg: var(--sgt-color-surface-hover);
+  --sgt-button-color: var(--sgt-color-text);
+}
+.sgt-button--danger {
+  --sgt-button-bg: var(--sgt-color-danger);
+  --sgt-button-color: #fff;
+  --sgt-button-border: var(--sgt-color-danger);
+}
+.sgt-button--danger:hover:not(:disabled) { filter: brightness(.94); }
+.sgt-button--small { min-height: 36px; padding: .45rem .75rem; font-size: var(--sgt-font-size-xs); }
+.sgt-button--large { min-height: 48px; padding: .75rem 1.2rem; }
+.sgt-button--full { width: 100%; }
+.sgt-button__icon { width: 1.1em; height: 1.1em; flex: 0 0 auto; }
+
+/* Botão apenas com ícone: área de toque permanece confortável. */
+.sgt-icon-button {
+  width: var(--sgt-touch-target);
+  height: var(--sgt-touch-target);
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--sgt-radius-md);
+  color: var(--sgt-color-text-secondary);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--sgt-motion-fast) var(--sgt-ease-standard),
+    color var(--sgt-motion-fast) var(--sgt-ease-standard);
+}
+.sgt-icon-button:hover:not(:disabled) {
+  color: var(--sgt-color-text);
+  background: var(--sgt-color-surface-hover);
+}
+.sgt-icon-button:disabled { opacity: .5; cursor: not-allowed; }
+
+/* Campos de formulário */
+.sgt-field { display: grid; gap: var(--sgt-space-2); min-width: 0; }
+.sgt-label {
+  color: var(--sgt-color-text);
+  font-size: var(--sgt-font-size-sm);
+  font-weight: 650;
+}
+.sgt-hint,
+.sgt-error {
+  margin: 0;
+  font-size: var(--sgt-font-size-xs);
+  line-height: 1.45;
+}
+.sgt-hint { color: var(--sgt-color-text-muted); }
+.sgt-error { color: var(--sgt-color-danger); }
+.sgt-control {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--sgt-control-height);
+  padding: .65rem .8rem;
+  border: 1px solid var(--sgt-color-border-strong);
+  border-radius: var(--sgt-radius-md);
+  color: var(--sgt-color-text);
+  background: var(--sgt-color-surface);
+  font: inherit;
+  font-size: var(--sgt-font-size-sm);
+  line-height: 1.4;
+  transition: border-color var(--sgt-motion-fast) var(--sgt-ease-standard),
+    background-color var(--sgt-motion-fast) var(--sgt-ease-standard),
+    box-shadow var(--sgt-motion-fast) var(--sgt-ease-standard);
+}
+.sgt-control::placeholder { color: var(--sgt-color-text-muted); opacity: 1; }
+.sgt-control:hover:not(:disabled):not([aria-invalid="true"]) {
+  border-color: var(--sgt-color-primary);
+}
+.sgt-control:focus-visible {
+  border-color: var(--sgt-color-focus);
+  outline: 3px solid color-mix(in srgb, var(--sgt-color-focus) 22%, transparent);
+  outline-offset: 1px;
+}
+.sgt-control:disabled {
+  color: var(--sgt-color-text-muted);
+  background: var(--sgt-color-surface-muted);
+  cursor: not-allowed;
+  opacity: .8;
+}
+.sgt-control[aria-invalid="true"] {
+  border-color: var(--sgt-color-danger);
+}
+.sgt-control--textarea { min-height: 112px; resize: vertical; }
+.sgt-control--select { cursor: pointer; }
+.sgt-field:has(.sgt-control[aria-invalid="true"]) .sgt-label { color: var(--sgt-color-danger); }
+
+/* Indicadores e estados */
+.sgt-badge {
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: .22rem .6rem;
+  border: 1px solid transparent;
+  border-radius: var(--sgt-radius-pill);
+  color: var(--sgt-color-text-secondary);
+  background: var(--sgt-color-surface-muted);
+  font-size: var(--sgt-font-size-xs);
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.sgt-badge::before {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+.sgt-badge--success { color: var(--sgt-color-success); background: var(--sgt-color-success-soft); }
+.sgt-badge--warning { color: var(--sgt-color-warning); background: var(--sgt-color-warning-soft); }
+.sgt-badge--danger { color: var(--sgt-color-danger); background: var(--sgt-color-danger-soft); }
+.sgt-badge--info { color: var(--sgt-color-info); background: var(--sgt-color-info-soft); }
+.sgt-badge--neutral { color: var(--sgt-color-text-secondary); background: var(--sgt-color-surface-muted); }
+.sgt-badge--no-dot::before { display: none; }
+
+/* Navegação */
+.sgt-nav-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.sgt-nav-link {
+  min-height: var(--sgt-touch-target);
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .6rem .8rem;
+  border: 1px solid transparent;
+  border-radius: var(--sgt-radius-md);
+  color: var(--sgt-color-text-secondary);
+  background: transparent;
+  font: inherit;
+  font-size: var(--sgt-font-size-sm);
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--sgt-motion-fast) var(--sgt-ease-standard),
+    background-color var(--sgt-motion-fast) var(--sgt-ease-standard);
+}
+.sgt-nav-link:hover {
+  color: var(--sgt-color-text);
+  background: var(--sgt-color-surface-hover);
+}
+.sgt-nav-link[aria-current="page"],
+.sgt-nav-link.is-active {
+  color: var(--sgt-color-primary);
+  background: var(--sgt-color-primary-soft);
+  font-weight: 700;
+}
+.sgt-nav-link__icon { width: 1.2rem; height: 1.2rem; flex: 0 0 auto; }
+
+/* Superfície discreta: usar somente quando separar conteúdo realmente ajudar. */
+.sgt-surface {
+  min-width: 0;
+  border: 1px solid var(--sgt-color-border);
+  border-radius: var(--sgt-radius-lg);
+  background: var(--sgt-color-surface);
+}
+.sgt-divider { height: 1px; border: 0; background: var(--sgt-color-border); }
+
+/* Acessibilidade e telas pequenas */
+.sgt-button:focus-visible,
+.sgt-icon-button:focus-visible,
+.sgt-nav-link:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--sgt-color-focus) 55%, transparent);
+  outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  .sgt-button--mobile-full { width: 100%; }
+  .sgt-nav-link { min-height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sgt-button,
+  .sgt-icon-button,
+  .sgt-control,
+  .sgt-nav-link { transition: none; }
+}
