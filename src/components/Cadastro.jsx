@@ -60,7 +60,7 @@ export default function Cadastro({ onVoltarLogin, onCadastroSucesso }) {
 
       <section className="auth-form-panel">
         <div className="auth-card">
-          <button type="button" className="back-link" onClick={onVoltarLogin}>← Voltar para o login</button>
+          <button type="button" className="sgt-button sgt-button--ghost sgt-button--small cadastro-back" onClick={onVoltarLogin}>← Voltar para o login</button>
           <div className="auth-heading">
             <h2 id="cadastro-titulo">Criar sua conta</h2>
             <p>Preencha seus dados para começar.</p>
@@ -70,14 +70,14 @@ export default function Cadastro({ onVoltarLogin, onCadastroSucesso }) {
           {erro && <div className="form-message error" role="alert" aria-live="assertive">{erro}</div>}
 
           <form onSubmit={handleSubmit}>
-            <label className="form-field"><span>Nome completo</span><input id="cadastro-nome" name="nome" autoComplete="name" type="text" value={nome} onChange={(e) => setNome(e.target.value)} required /></label>
-            <label className="form-field"><span>E-mail</span><input id="cadastro-email" name="email" autoComplete="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required /></label>
-            <label className="form-field"><span>Turma</span><input id="cadastro-turma" name="turma" type="text" value={turma} onChange={(e) => setTurma(e.target.value)} placeholder="Ex.: 3º C" required /></label>
-            <label className="form-field"><span>Senha</span><input id="cadastro-senha" name="senha" autoComplete="new-password" type="password" value={senha} onChange={(e) => setSenha(e.target.value)} minLength={6} required /></label>
-            <button className="btn-primary btn-full" type="submit" disabled={enviando} aria-busy={enviando}>{enviando ? 'Criando conta...' : 'Criar conta'}</button>
+            <label className="sgt-field"><span className="sgt-label">Nome completo</span><input className="sgt-control" id="cadastro-nome" name="nome" autoComplete="name" type="text" value={nome} onChange={(e) => setNome(e.target.value)} required /></label>
+            <label className="sgt-field"><span className="sgt-label">E-mail</span><input className="sgt-control" id="cadastro-email" name="email" autoComplete="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required /></label>
+            <label className="sgt-field"><span className="sgt-label">Turma</span><input className="sgt-control" id="cadastro-turma" name="turma" type="text" value={turma} onChange={(e) => setTurma(e.target.value)} placeholder="Ex.: 3º C" required /></label>
+            <label className="sgt-field"><span className="sgt-label">Senha</span><input className="sgt-control" id="cadastro-senha" name="senha" autoComplete="new-password" type="password" value={senha} onChange={(e) => setSenha(e.target.value)} minLength={6} required /></label>
+            <button className="sgt-button sgt-button--primary sgt-button--full" type="submit" disabled={enviando} aria-busy={enviando}>{enviando ? 'Criando conta...' : 'Criar conta'}</button>
           </form>
 
-          <p className="auth-switch">Já possui uma conta? <button type="button" onClick={onVoltarLogin}>Entrar</button></p>
+          <p className="auth-switch">Já possui uma conta? <button type="button" className="sgt-button sgt-button--ghost sgt-button--small" onClick={onVoltarLogin}>Entrar</button></p>
         </div>
       </section>
     </main>
