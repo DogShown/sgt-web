@@ -245,3 +245,26 @@ html[data-theme="escuro"] .sgt-button--primary { --sgt-button-color: #18232b; }
   .sgt-control,
   .sgt-nav-link { transition: none; }
 }
+
+
+/* Ajustes de composição do primeiro formulário migrado (cadastro). */
+.auth-card form:has(.sgt-field) {
+  display: grid;
+  gap: 16px;
+}
+.auth-card .sgt-field .sgt-control {
+  min-height: 46px;
+}
+.auth-card .cadastro-back {
+  justify-self: start;
+  margin-bottom: 18px;
+}
+.auth-card .sgt-field .sgt-label {
+  display: block;
+}
+@media (max-width: 560px) {
+  .auth-card:has(.sgt-field) {
+    width: 100%;
+    padding: 22px 18px;
+  }
+}
