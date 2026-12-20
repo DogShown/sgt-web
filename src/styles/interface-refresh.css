@@ -541,9 +541,6 @@ html[data-theme="claro"] .app-container,
 html[data-theme="claro"] .main-content,
 html[data-theme="claro"] .home-page,
 html[data-theme="claro"] .landing-hero,
-html[data-theme="claro"] .auth-page,
-html[data-theme="claro"] .auth-brand-panel,
-html[data-theme="claro"] .auth-form-panel {
   background: #fff !important;
   background-image: none !important;
 }
@@ -555,9 +552,6 @@ html[data-theme="escuro"] .app-container,
 html[data-theme="escuro"] .main-content,
 html[data-theme="escuro"] .home-page,
 html[data-theme="escuro"] .landing-hero,
-html[data-theme="escuro"] .auth-page,
-html[data-theme="escuro"] .auth-brand-panel,
-html[data-theme="escuro"] .auth-form-panel {
   background: #000 !important;
   background-image: none !important;
 }
