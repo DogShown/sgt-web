@@ -989,3 +989,22 @@ html[data-theme="escuro"] .auth-page {
   line-height:1.4;
   text-transform:none;
 }
+
+
+/* Warm amber is a deliberate secondary accent: time-sensitive details and academic follow-up. */
+.landing-task-status.status-pending {
+  color:var(--sgt-color-warning);
+  background:var(--sgt-color-warning-soft);
+  border:1px solid color-mix(in srgb,var(--sgt-color-warning) 28%,transparent);
+}
+.landing-feature-icon.is-amber {
+  color:var(--sgt-color-accent);
+  background:var(--sgt-color-accent-soft);
+  border:1px solid color-mix(in srgb,var(--sgt-color-accent) 24%,transparent);
+}
+.landing-preview-date {
+  color:var(--sgt-color-accent);
+  border-color:color-mix(in srgb,var(--sgt-color-accent) 32%,var(--sgt-color-border));
+  background:var(--sgt-color-accent-soft);
+}
+.landing-visual-accent-two { background:var(--sgt-color-accent); }
