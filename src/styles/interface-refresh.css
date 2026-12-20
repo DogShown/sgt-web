@@ -540,7 +540,7 @@ html[data-theme="claro"] .screen-transition,
 html[data-theme="claro"] .app-container,
 html[data-theme="claro"] .main-content,
 html[data-theme="claro"] .home-page,
-html[data-theme="claro"] .landing-hero,
+html[data-theme="claro"] .landing-hero {
   background: #fff !important;
   background-image: none !important;
 }
@@ -551,7 +551,7 @@ html[data-theme="escuro"] .screen-transition,
 html[data-theme="escuro"] .app-container,
 html[data-theme="escuro"] .main-content,
 html[data-theme="escuro"] .home-page,
-html[data-theme="escuro"] .landing-hero,
+html[data-theme="escuro"] .landing-hero {
   background: #000 !important;
   background-image: none !important;
 }
