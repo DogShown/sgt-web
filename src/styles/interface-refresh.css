@@ -477,46 +477,6 @@ html[data-theme="claro"] .profile-danger {
   border-color: #ead2d7 !important;
 }
 
-/* Auth pages use the same selected theme as the application */
-html[data-theme="claro"] .auth-page {
-  background: #f1f5f9 !important;
-}
-html[data-theme="claro"] .auth-brand-panel {
-  background:
-    radial-gradient(ellipse at 65% 35%,rgba(149,106,197,.18),transparent 40%),
-    linear-gradient(145deg,#e6e0ec 0%,#d8d1e1 52%,#c9c0d5 100%) !important;
-}
-html[data-theme="claro"] .auth-brand-copy h1 { color: #011f2e !important; }
-html[data-theme="claro"] .auth-brand-copy p,
-html[data-theme="claro"] .auth-benefits li,
-html[data-theme="claro"] .auth-brand-panel > small { color: #475569 !important; }
-html[data-theme="claro"] .auth-form-panel {
-  background: #f1f5f9 !important;
-}
-html[data-theme="claro"] .auth-card {
-  background: #fff !important;
-  border-color: #e0d9e8 !important;
-  box-shadow: 0 20px 55px rgb(44 31 60 / 9%) !important;
-}
-html[data-theme="claro"] .auth-heading h2 { color: #011f2e !important; }
-html[data-theme="claro"] .auth-heading p,
-html[data-theme="claro"] .auth-switch { color: #647789 !important; }
-html[data-theme="claro"] .auth-card .form-field > span { color: #475569 !important; }
-html[data-theme="claro"] .auth-card .form-field input,
-html[data-theme="claro"] .auth-card .sgt-control {
-  color: #011f2e !important;
-  background: #f8fbfc !important;
-  border-color: #d3e0e4 !important;
-}
-html[data-theme="claro"] .auth-card .form-field input::placeholder,
-html[data-theme="claro"] .auth-card .sgt-control::placeholder { color: #94a3b8 !important; }
-html[data-theme="claro"] .auth-card .btn-primary,
-html[data-theme="claro"] .auth-card .sgt-button--primary {
-  color: #fff !important;
-  background: #011f2e !important;
-  box-shadow: none !important;
-}
-
 /* Public landing page */
 html[data-theme="claro"] .landing-hero {
   background:
@@ -544,8 +504,8 @@ html[data-theme="claro"] .landing-footer { border-color: #e0d9e8 !important; }
 html, body, #root, .screen-transition, .app-container, .sidebar, .main-content,
 .app-topbar, .dashboard-page, .tasks-page, .notifications-page, .profile-page,
 .stat-card, .dashboard-card, .task-form-card, .task-list-section, .kanban-column,
-.task-card, .notification-card, .profile-panel, .profile-summary, .profile-danger,
-.auth-page, .auth-brand-panel, .auth-form-panel, .auth-card {
+.task-card, .notification-card, .profile-panel, .profile-summary, .profile-danger
+{
   transition: none !important;
 }
 .landing-hero, .landing-header, .landing-footer,
@@ -561,146 +521,6 @@ html, body, #root, .screen-transition, .app-container, .sidebar, .main-content,
   top: 20px;
   right: 22px;
 }
-
-/* Small screens: keep the form usable and turn the artwork into a compact header */
-@media (max-width: 760px) {
-  .auth-page {
-    width: min(94vw,520px) !important;
-    grid-template-columns: 1fr !important;
-    grid-template-rows: auto auto !important;
-    margin: 72px auto 24px !important;
-  }
-  .auth-page > .auth-form-panel {
-    grid-column: 1;
-    grid-row: 2;
-    padding: 27px 23px !important;
-  }
-  .auth-page > .auth-brand-panel {
-    grid-column: 1;
-    grid-row: 1;
-    min-height: 115px !important;
-    padding: 18px !important;
-  }
-  .auth-page > .auth-brand-panel::after {
-    left: auto;
-    right: 22px;
-    width: 100px;
-    transform: translateY(-50%);
-  }
-  .auth-page .auth-brand-logo {
-    top: 50%;
-    left: 22px;
-    transform: translateY(-50%);
-  }
-  .auth-page .auth-card { max-width: none !important; }
-}
-@media (max-width: 430px) {
-  .auth-page { width: calc(100vw - 24px) !important; margin-top: 66px !important; }
-  .auth-page > .auth-form-panel { padding: 24px 18px !important; }
-  .auth-page .auth-heading { margin-bottom: 21px !important; }
-}
-
-
-/* Auth spacing normalization: legacy margins are neutralized so the grid gap
-   is the single source of vertical rhythm in both sign-in and sign-up. */
-.auth-page .auth-form-panel { padding: clamp(28px, 4vw, 54px) !important; }
-.auth-page .auth-card { margin: 0 !important; }
-.auth-page .auth-card form {
-  display: grid !important;
-  align-content: center;
-  gap: 14px !important;
-  margin: 0 !important;
-}
-.auth-page .auth-card form > * { margin-block: 0 !important; }
-.auth-page .auth-card .form-field,
-.auth-page .auth-card .sgt-field {
-  display: grid !important;
-  gap: 6px !important;
-  margin: 0 !important;
-}
-.auth-page .auth-card .form-field > span,
-.auth-page .auth-card .sgt-label { margin: 0 !important; }
-.auth-page .auth-card .form-field input,
-.auth-page .auth-card .sgt-control { margin: 0 !important; }
-.auth-page .auth-card .form-options {
-  margin: 0 !important;
-  min-height: 24px;
-}
-.auth-page .auth-card .auth-heading {
-  margin: 0 0 8px !important;
-}
-.auth-page .auth-card .back-link,
-.auth-page .auth-card .cadastro-back {
-  margin: 0 0 14px !important;
-}
-.auth-page .auth-card .auth-switch {
-  margin: 5px 0 0 !important;
-}
-.auth-page .auth-card .btn-primary,
-.auth-page .auth-card .sgt-button--primary {
-  margin: 2px 0 0 !important;
-}
-@media (max-width: 760px) {
-  .auth-page .auth-form-panel { padding: 26px 22px !important; }
-}
-
-
-/* Authentication spacing: one spacing system only.
-   Clear legacy margins/paddings that were being added to grid gap. */
-.auth-page .auth-card,
-.auth-page .auth-card * { box-sizing: border-box; }
-.auth-page .auth-card form,
-.auth-page .auth-card form:has(.sgt-field) {
-  display: grid !important;
-  align-content: start;
-  gap: 14px !important;
-}
-.auth-page .auth-card form > .form-field,
-.auth-page .auth-card form > .sgt-field,
-.auth-page .auth-card form > div,
-.auth-page .auth-card form > label {
-  min-width: 0;
-  margin-block: 0 !important;
-}
-.auth-page .auth-card .form-field,
-.auth-page .auth-card .sgt-field {
-  display: grid !important;
-  gap: 6px !important;
-  margin: 0 !important;
-}
-.auth-page .auth-card .form-field > span,
-.auth-page .auth-card .sgt-label { margin: 0 !important; }
-.auth-page .auth-card .form-field input,
-.auth-page .auth-card .sgt-control { margin: 0 !important; }
-.auth-page .auth-card .form-options {
-  min-height: 22px;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-.auth-page .auth-card form > button[type="submit"],
-.auth-page .auth-card form > .btn-primary,
-.auth-page .auth-card form > .sgt-button--primary {
-  margin: 2px 0 0 !important;
-}
-.auth-page .auth-card .auth-switch {
-  margin: 16px 0 0 !important;
-  padding: 0 !important;
-}
-.auth-page .auth-card > .back-link,
-.auth-page .auth-card > .cadastro-back {
-  margin: 0 0 20px !important;
-  padding: 0 !important;
-}
-.auth-page .auth-heading { margin: 0 0 22px !important; }
-.auth-page .auth-heading h2,
-.auth-page .auth-heading p { margin-block: 0 !important; }
-.auth-page .auth-heading p { margin-top: 7px !important; }
-.auth-page .auth-card .form-message { margin: 0 !important; }
-@media (max-width: 760px) {
-  .auth-page .auth-card form { gap: 13px !important; }
-  .auth-page .auth-heading { margin-bottom: 19px !important; }
-}
-
 
 /* Final palette guard: no violet accents remain in interactive states. */
 :root {
@@ -743,10 +563,7 @@ html[data-theme="escuro"] .auth-form-panel {
 }
 
 /* Remove decorative gradient/texture layers from the page background. */
-.landing-hero::before,
-.auth-page::before,
-.auth-page > .auth-brand-panel::before,
-.auth-page > .auth-brand-panel::after {
+.landing-hero::before {
   content: none !important;
   display: none !important;
   background: none !important;
