@@ -1059,3 +1059,67 @@ html[data-theme="escuro"] .auth-form-panel {
   display: none !important;
   background: none !important;
 }
+
+
+/* Landing page: centered hero, balanced action buttons, no empty media column. */
+.landing-hero {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+.landing-header {
+  width: 100%;
+  align-self: stretch;
+}
+.landing-content {
+  width: min(100% - 48px, 1040px) !important;
+  max-width: 1040px !important;
+  min-height: calc(100vh - 150px);
+  margin: 0 auto !important;
+  padding: clamp(56px, 10vh, 110px) 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+.landing-content h1,
+.landing-content > p {
+  max-width: 850px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.landing-content > p {
+  max-width: 680px !important;
+}
+.landing-actions {
+  width: min(100%, 620px);
+  display: flex !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  gap: 16px !important;
+  margin: 32px auto 0 !important;
+}
+.landing-actions button {
+  min-width: 230px;
+  min-height: 56px;
+  padding: 15px 26px !important;
+  font-size: .98rem !important;
+  font-weight: 750 !important;
+}
+@media (max-width: 600px) {
+  .landing-content {
+    width: min(100% - 36px, 1040px) !important;
+    min-height: auto;
+    padding: 72px 0 !important;
+  }
+  .landing-actions {
+    width: 100%;
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .landing-actions button {
+    width: 100%;
+    min-width: 0;
+  }
+}
