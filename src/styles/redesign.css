@@ -153,13 +153,8 @@ html[data-theme="escuro"] .task-form-card label, html[data-theme="escuro"] .prof
 html[data-theme="escuro"] .profile-danger { border-color: #75414a !important; }
 html[data-theme="escuro"] .profile-message.success { color: #9be2bf; background: #183b31; border-color: #2c6653; }
 html[data-theme="escuro"] .profile-message.error { color: #ffabb3; background: #42262d; border-color: #75414a; }
-.auth-page { min-height: 100vh; background: var(--sgt-bg); }
-.auth-brand-panel { background: #102f43; }
-.auth-form-panel { background: var(--sgt-bg); }
-.auth-card { border: 1px solid var(--sgt-border); border-radius: 22px; background: var(--sgt-surface); box-shadow: var(--sgt-shadow); }
-.auth-heading h2 { color: var(--sgt-text); letter-spacing: -.035em; }
-.auth-heading p, .auth-switch { color: var(--sgt-muted); }
-.form-field input { min-height: 46px; border: 1px solid var(--sgt-border); border-radius: 10px; background: var(--sgt-surface-soft); color: var(--sgt-text); }
+/* Authentication presentation is owned by interface-refresh.css.
+   Legacy auth declarations removed to prevent competing layout and spacing rules. */
 .home-page { background: var(--sgt-bg); color: var(--sgt-text); }
 .landing-hero { background: var(--sgt-surface); border-color: var(--sgt-border); }
 .landing-header, .landing-content, .landing-footer { color: var(--sgt-text); }
