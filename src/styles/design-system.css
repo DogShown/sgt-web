@@ -29,6 +29,8 @@
   --sgt-color-primary-soft: #e4f0f7;
   --sgt-color-accent: #a9782e;
   --sgt-color-accent-soft: #f5eddf;
+  --sgt-gradient-accent-start: #956526;
+  --sgt-gradient-accent-end: #397da8;
 
   /* Estados */
   --sgt-color-success: #39785e;
@@ -132,6 +134,8 @@ html[data-theme="escuro"] {
   --sgt-color-primary-soft: #233b4d;
   --sgt-color-accent: #d6a85d;
   --sgt-color-accent-soft: #3c3327;
+  --sgt-gradient-accent-start: #e6b96c;
+  --sgt-gradient-accent-end: #8ecdf3;
 
   --sgt-color-success: #91c5a7;
   --sgt-color-success-soft: #293d34;
