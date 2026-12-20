@@ -62,7 +62,7 @@ export default function Home({ onLogin, onCadastro, onMembers, themeToggle }) {
           <article className="landing-feature"><span className="landing-feature-icon">◉</span><div><h3>Informações em um só lugar</h3><p>Acesse atualizações e informações importantes da sua rotina.</p></div><span className="landing-feature-arrow">↗</span></article>
         </div>
       </section>
-            <footer className="landing-footer landing-new-footer"><span>SGT</span><span>Organize sua rotina de estudos.</span><button type="button" onClick={onMembers}>Nossa equipe</button></footer>
+            <footer className="landing-footer landing-new-footer"><div className="landing-footer-brand"><span className="landing-footer-name">SGT</span><span className="landing-footer-tagline">Organize sua rotina de estudos.</span></div><button className="landing-footer-team-link" type="button" onClick={onMembers} aria-label="Nossa equipe — abrir página da equipe">Nossa equipe <span aria-hidden="true">↗</span></button></footer>
     </main>
   );
 }
