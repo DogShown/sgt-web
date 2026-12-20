@@ -143,7 +143,7 @@ html[data-theme="claro"] .sidebar { background: #011f2e; border-color: #34303c; 
 .profile-delete { color: white !important; background: #9b485b !important; }
 
 /* Public landing and authentication — split composition inspired by reference one */
-.home-page, .auth-page { min-height: 100vh; color: var(--sgt-color-text); background: var(--sgt-color-canvas) !important; }
+.home-page { min-height: 100vh; color: var(--sgt-color-text); background: var(--sgt-color-canvas) !important; }
 .landing-hero { min-height: 100vh; position: relative; overflow: hidden; border: 0 !important; border-radius: 0 !important; background:
   radial-gradient(ellipse at 80% 18%,rgba(167,123,234,.14),transparent 32%),
   linear-gradient(145deg,#1b1a22 0%,#111116 65%,#19232d 100%) !important; }
@@ -169,33 +169,6 @@ html[data-theme="claro"] .landing-footer { border-color:#ded8e5 !important; }
 .landing-team-list li strong { color:var(--sgt-color-text-secondary) !important; }
 .landing-team-list li span { color:var(--sgt-color-text-muted) !important; }
 
-.auth-page { display:grid; grid-template-columns:minmax(0,1fr) minmax(420px,.92fr); gap:0; background:#111116 !important; }
-.auth-brand-panel { position:relative; min-height:100vh; padding:38px clamp(30px,6vw,82px); overflow:hidden; background:
-  radial-gradient(ellipse at 65% 35%,rgba(164,132,193,.24),transparent 40%),
-  linear-gradient(145deg,#30404e 0%,#19232d 52%,#111116 100%) !important; }
-.auth-brand-panel::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:.24; background-image:radial-gradient(#c1dcea .75px,transparent .75px); background-size:10px 10px; mask-image:linear-gradient(90deg,transparent 25%,#000 100%); }
-.auth-brand-panel > * { position:relative; z-index:1; }
-.auth-brand-logo { max-width:58px; max-height:58px; object-fit:contain; }
-.auth-brand-copy h1 { color:#f3f6f8; font-size:clamp(2rem,4vw,3.3rem); letter-spacing:-.05em; }
-.auth-brand-copy p, .auth-benefits li { color:#c3bdcb; font-size:.87rem; }
-.auth-benefits li::before { color:#71d6df; }
-.auth-brand-panel > small { color:#a39aaa; }
-.auth-form-panel { min-height:100vh; padding:clamp(24px,5vw,70px); background:#17161d !important; }
-.auth-card { width:min(100%,430px); padding:clamp(25px,3vw,38px); border:1px solid #45404d !important; border-radius:20px !important; background:linear-gradient(145deg,#292730,#201f26) !important; box-shadow:0 25px 70px rgb(0 0 0 / 25%) !important; }
-.auth-heading h2 { color:#f3eff7 !important; font-size:1.8rem; }
-.auth-heading p, .auth-switch { color:#aaa3b3 !important; }
-.auth-card .back-link, .auth-switch button, .forgot-link { color:#71d6df !important; }
-.auth-card .form-field { margin-bottom:15px; }
-.auth-card .form-field > span { color:#d1cbd8 !important; font-size:.74rem; }
-.auth-card .form-field input, .auth-card .sgt-control { min-height:45px; border:1px solid #55505e !important; border-radius:10px !important; color:#f3f6f8 !important; background:#1b1a21 !important; }
-.auth-card .form-field input::placeholder, .auth-card .sgt-control::placeholder { color:#817b89; }
-.auth-card .form-options { color:#aaa3b3; }
-.auth-card .btn-primary, .auth-card .sgt-button--primary { min-height:46px; border:0; border-radius:24px; color:#fff !important; background:#111116 !important; box-shadow:inset 0 0 0 1px #625b6b; }
-.auth-card .btn-primary:hover, .auth-card .sgt-button--primary:hover { background:#233b4d !important; }
-.auth-card .sgt-button--ghost { color:#b8d8e9 !important; }
-.auth-card .form-message.error { color:#ffb8c0; background:#432b34; border-color:#71414e; }
-.auth-card .form-message.success { color:#b5e5cb; background:#263d34; border-color:#426a57; }
-
 /* Theme toggle and responsive behavior */
 .theme-toggle-public { color:var(--sgt-color-text) !important; background:var(--sgt-color-surface) !important; border-color:var(--sgt-color-border) !important; }
 @media (max-width:1100px) {
@@ -213,9 +186,6 @@ html[data-theme="claro"] .landing-footer { border-color:#ded8e5 !important; }
   .profile-layout { grid-template-columns:1fr; }
   .profile-summary { display:grid; grid-template-columns:auto 1fr; text-align:left; align-items:center; column-gap:15px; }
   .profile-avatar { grid-row:span 3; margin:0; }
-  .auth-page { grid-template-columns:1fr; }
-  .auth-brand-panel { min-height:360px; }
-  .auth-form-panel { min-height:auto; }
 }
 @media (max-width:720px) {
   .app-container { display:block; }
@@ -244,10 +214,6 @@ html[data-theme="claro"] .landing-footer { border-color:#ded8e5 !important; }
   .profile-form-grid { grid-template-columns:1fr; }
   .profile-form-actions { justify-content:stretch; }
   .profile-save { width:100%; }
-  .auth-page { display:block; }
-  .auth-brand-panel { min-height:310px; padding:25px; }
-  .auth-brand-copy { margin:45px 0 28px; }
-  .auth-form-panel { min-height:auto; padding:24px 16px 38px; }
 }
 @media (max-width:430px) {
   .sidebar-menu li button { padding:8px; font-size:.69rem; }
@@ -255,7 +221,6 @@ html[data-theme="claro"] .landing-footer { border-color:#ded8e5 !important; }
   .stat-card { min-height:116px; padding:14px !important; }
   .stat-card strong { font-size:1.55rem !important; }
   .task-form-row { grid-template-columns:1fr; }
-  .auth-card { padding:22px 18px; }
   .landing-content { padding:48px 18px; }
   .landing-content h1 { font-size:2.45rem !important; }
 }
@@ -391,16 +356,13 @@ html[data-theme="claro"] .task-form label {
 html[data-theme="claro"] .task-form input,
 html[data-theme="claro"] .task-form textarea,
 html[data-theme="claro"] .task-form select,
-html[data-theme="claro"] .profile-field input,
-html[data-theme="claro"] .auth-card .form-field input,
-html[data-theme="claro"] .auth-card .sgt-control {
+html[data-theme="claro"] .profile-field input {
   color: #011f2e !important;
   background: #fff !important;
   border-color: #d5cedd !important;
 }
 html[data-theme="claro"] .task-form input::placeholder,
-html[data-theme="claro"] .task-form textarea::placeholder,
-html[data-theme="claro"] .auth-card .form-field input::placeholder {
+html[data-theme="claro"] .task-form textarea::placeholder {
   color: #94a3b8 !important;
 }
 html[data-theme="claro"] .task-form input:focus,
