@@ -1183,3 +1183,100 @@ html[data-theme="escuro"] .auth-page .auth-card {
     padding: 26px 20px !important;
   }
 }
+
+
+/* =========================================================
+   AUTH CLEANUP — remove the stacked frame effect.
+   Keep one centered form surface, consistent with the app UI.
+   ========================================================= */
+.auth-page {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  grid-template-columns: none !important;
+  grid-template-rows: none !important;
+  width: 100% !important;
+  min-height: 100vh !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: clamp(76px, 9vh, 104px) 22px 40px !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--sgt-color-canvas) !important;
+  box-shadow: none !important;
+}
+.auth-page::before,
+.auth-page::after {
+  content: none !important;
+  display: none !important;
+}
+.auth-page > .auth-brand-panel {
+  display: none !important;
+}
+.auth-page > .auth-form-panel {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+.auth-page .auth-card {
+  width: min(100%, 520px) !important;
+  max-width: 520px !important;
+  margin: 0 !important;
+  padding: clamp(28px, 4vw, 44px) !important;
+  border: 1px solid var(--sgt-color-border) !important;
+  border-radius: 18px !important;
+  color: var(--sgt-color-text) !important;
+  background: var(--sgt-color-surface) !important;
+  box-shadow: var(--sgt-shadow-md) !important;
+}
+.auth-page .auth-heading h2 { color: var(--sgt-color-text) !important; }
+.auth-page .auth-heading p,
+.auth-page .auth-card .auth-switch { color: var(--sgt-color-text-secondary) !important; }
+.auth-page .auth-card .back-link,
+.auth-page .auth-card .cadastro-back { color: var(--sgt-color-primary) !important; }
+.auth-page .auth-card .form-field > span,
+.auth-page .auth-card .sgt-label { color: var(--sgt-color-text-secondary) !important; }
+.auth-page .auth-card .form-field input,
+.auth-page .auth-card .sgt-control {
+  color: var(--sgt-color-text) !important;
+  background: var(--sgt-color-surface-muted) !important;
+  border-color: var(--sgt-color-border-strong) !important;
+}
+.auth-page .auth-card .form-options { color: var(--sgt-color-text-secondary) !important; }
+.auth-page .auth-card .forgot-link,
+.auth-page .auth-card .auth-switch button { color: var(--sgt-color-primary) !important; }
+.auth-page .auth-card .btn-primary,
+.auth-page .auth-card .sgt-button--primary {
+  color: #10202a !important;
+  background: var(--sgt-color-primary) !important;
+  border-color: var(--sgt-color-primary) !important;
+  box-shadow: none !important;
+}
+.auth-page .auth-card .btn-primary:hover,
+.auth-page .auth-card .sgt-button--primary:hover {
+  background: var(--sgt-color-primary-hover) !important;
+  border-color: var(--sgt-color-primary-hover) !important;
+}
+html[data-theme="claro"] .auth-page .auth-card .btn-primary,
+html[data-theme="claro"] .auth-page .auth-card .sgt-button--primary {
+  color: #fff !important;
+}
+@media (max-width: 760px) {
+  .auth-page {
+    width: 100% !important;
+    min-height: 100vh !important;
+    margin: 0 !important;
+    padding: 76px 18px 28px !important;
+  }
+  .auth-page .auth-card {
+    width: 100% !important;
+    max-width: 520px !important;
+    padding: 26px 22px !important;
+  }
+}
