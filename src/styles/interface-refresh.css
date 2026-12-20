@@ -653,13 +653,13 @@ html[data-theme="escuro"] .landing-hero {
   max-width: 520px !important;
   margin: 0 !important;
   padding: clamp(28px, 4vw, 44px) !important;
-  border: 0 !important;
+  border: 1px solid var(--sgt-color-border) !important;
   outline: 0 !important;
-  border-radius: 0 !important;
+  border-radius: 18px !important;
   color: var(--sgt-color-text) !important;
-  background: transparent !important;
+  background: var(--sgt-color-surface) !important;
   background-image: none !important;
-  box-shadow: none !important;
+  box-shadow: var(--sgt-shadow-md) !important;
   transition: none !important;
 }
 .auth-page .auth-heading { margin: 0 0 22px !important; }
