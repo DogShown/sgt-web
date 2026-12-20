@@ -932,8 +932,6 @@ html[data-theme="escuro"] .auth-page {
 @media (prefers-reduced-motion: reduce) { .landing-content { animation: none !important; } .landing-actions .landing-signup { transform: none !important; } }
 
 /* Landing refinement: consistent type, intentional accent and motion */
-.landing-content h1,.landing-content h1 span{color:var(--sgt-color-text)!important;font-family:inherit;font-size:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit}
-.landing-content h1 span{display:inline}
 .landing-team-nav{color:var(--sgt-color-text-secondary);text-decoration:none;font-size:.76rem;font-weight:650;transition:color .2s}.landing-team-nav:hover{color:var(--sgt-color-primary)}
 .landing-preview-stat,.landing-preview-task-panel{animation:landing-panel-enter .65s both}
 .landing-preview-stat:nth-child(1){animation-delay:.12s}.landing-preview-stat:nth-child(2){animation-delay:.22s}.landing-preview-stat:nth-child(3){animation-delay:.32s}
