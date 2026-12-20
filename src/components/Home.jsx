@@ -24,7 +24,7 @@ export default function Home({ onLogin, onCadastro, onMembers, themeToggle }) {
             <p>Organize suas tarefas, acompanhe seus prazos e tenha uma visão mais clara da sua jornada acadêmica em um só lugar.</p>
             <div className="landing-actions">
               <button type="button" className="btn-primary landing-signup" onClick={onCadastro}>Criar minha conta <span aria-hidden="true">→</span></button>
-              <button type="button" className="btn-outline landing-existing-account" onClick={onLogin}>Já tenho uma conta</button>
+              <button type="button" className="btn-outline landing-existing-account" onClick={onLogin}>Entrar na minha conta</button>
             </div>
             <div className="landing-trust-note"><span className="landing-trust-mark" aria-hidden="true">✓</span><span>Um espaço único para planejar, acompanhar e evoluir.</span></div>
           </div>
@@ -62,7 +62,7 @@ export default function Home({ onLogin, onCadastro, onMembers, themeToggle }) {
           <article className="landing-feature"><span className="landing-feature-icon">◉</span><div><h3>Informações em um só lugar</h3><p>Acesse atualizações e informações importantes da sua rotina.</p></div><span className="landing-feature-arrow">↗</span></article>
         </div>
       </section>
-            <footer className="landing-footer landing-new-footer"><span>SGT</span><span>Organize sua rotina de estudos.</span><span className="landing-footer-signoff">Gestão da sua rotina acadêmica</span></footer>
+            <footer className="landing-footer landing-new-footer"><span>SGT</span><span>Organize sua rotina de estudos.</span></footer>
     </main>
   );
 }
