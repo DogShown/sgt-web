@@ -15,7 +15,7 @@ export default function Home({ onLogin, onCadastro, onMembers, themeToggle }) {
             <img className="landing-brand-logo" src={logo} alt="" />
             <span className="landing-brand-copy"><strong>SGT</strong><small>Gestão da sua rotina acadêmica</small></span>
           </a>
-          <nav className="landing-header-actions" aria-label="Navegação principal">{themeToggle}<button type="button" className="btn-outline landing-login" onClick={onLogin}>Entrar</button></nav>
+          <nav className="landing-header-actions" aria-label="Preferências da página">{themeToggle}</nav>
         </header>
         <div className="landing-hero-layout" id="inicio">
           <div className="landing-content">
