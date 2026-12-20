@@ -1299,3 +1299,35 @@ html[data-theme="escuro"] .auth-page .auth-card {
   background: transparent !important;
   box-shadow: none !important;
 }
+
+
+/* AUTH BACKGROUND FIX — remove decorative shapes/frames behind the forms.
+   Input borders and button styling are intentionally preserved. */
+.auth-page,
+.auth-page > .auth-form-panel,
+.auth-page > .auth-brand-panel {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  background-image: none !important;
+}
+.auth-page::before,
+.auth-page::after,
+.auth-page > .auth-form-panel::before,
+.auth-page > .auth-form-panel::after,
+.auth-page > .auth-brand-panel::before,
+.auth-page > .auth-brand-panel::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+html[data-theme="claro"] .auth-page,
+html[data-theme="claro"] .auth-page > .auth-form-panel {
+  background-color: #fff !important;
+}
+html[data-theme="escuro"] .auth-page,
+html[data-theme="escuro"] .auth-page > .auth-form-panel {
+  background-color: #000 !important;
+}
