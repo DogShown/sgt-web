@@ -15,7 +15,7 @@ export default function Home({ onLogin, onCadastro, onMembers, themeToggle }) {
             <img className="landing-brand-logo" src={logo} alt="" />
             <span className="landing-brand-copy"><strong>SGT</strong><small>Gestão da sua rotina acadêmica</small></span>
           </a>
-          <nav className="landing-header-actions" aria-label="Navegação principal"><button type="button" className="landing-team-nav" onClick={onMembers}>Nossa equipe</button>{themeToggle}<button type="button" className="btn-outline landing-login" onClick={onLogin}>Entrar</button></nav>
+          <nav className="landing-header-actions" aria-label="Navegação principal">{themeToggle}<button type="button" className="btn-outline landing-login" onClick={onLogin}>Entrar</button></nav>
         </header>
         <div className="landing-hero-layout" id="inicio">
           <div className="landing-content">
@@ -62,7 +62,7 @@ export default function Home({ onLogin, onCadastro, onMembers, themeToggle }) {
           <article className="landing-feature"><span className="landing-feature-icon">◉</span><div><h3>Informações em um só lugar</h3><p>Acesse atualizações e informações importantes da sua rotina.</p></div><span className="landing-feature-arrow">↗</span></article>
         </div>
       </section>
-            <footer className="landing-footer landing-new-footer"><span>SGT</span><span>Organize sua rotina de estudos.</span></footer>
+            <footer className="landing-footer landing-new-footer"><span>SGT</span><span>Organize sua rotina de estudos.</span><button type="button" onClick={onMembers}>Nossa equipe</button></footer>
     </main>
   );
 }
