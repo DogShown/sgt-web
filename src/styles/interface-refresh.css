@@ -991,37 +991,73 @@ html[data-theme="escuro"] .auth-page {
 }
 
 
-/* Amber is an intentional gradient accent, never a page-level background. */
+/* Theme-aware accent use: amber stays out of large surfaces and icon glyphs. */
 .landing-task-status.status-pending {
   color:var(--sgt-color-warning);
   background:var(--sgt-color-warning-soft);
   border:1px solid color-mix(in srgb,var(--sgt-color-warning) 28%,transparent);
 }
 
-/* The amber feature icon uses a gradient in the glyph, keeping its surface neutral. */
+/* The accompaniment icon stays blue in both themes for reliable clarity. */
 .landing-feature-icon.is-amber {
-  color:var(--sgt-color-accent);
-  background:transparent;
-  border:0;
-  background-image:linear-gradient(135deg,var(--sgt-color-accent) 8%,color-mix(in srgb,var(--sgt-color-accent) 62%,var(--sgt-color-primary)) 92%);
-  background-clip:text;
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
+  color:var(--sgt-color-primary);
+  background:var(--sgt-color-primary-soft);
+  border:1px solid color-mix(in srgb,var(--sgt-color-primary) 16%,transparent);
 }
 
-/* A restrained gradient edge gives the date marker emphasis without filling its surface. */
+/* Neutral label with a small adaptive amber-to-blue underline, not a filled chip. */
 .landing-preview-date {
-  color:var(--sgt-color-accent);
+  color:var(--sgt-color-text-secondary);
   border:0;
-  background:transparent;
-  box-shadow:inset 0 -2px 0 transparent;
-  text-decoration:underline;
-  text-decoration-color:color-mix(in srgb,var(--sgt-color-accent) 70%,var(--sgt-color-primary));
-  text-decoration-thickness:2px;
-  text-underline-offset:5px;
+  border-radius:0;
+  background-color:transparent;
+  background-image:linear-gradient(90deg,var(--sgt-gradient-accent-start),var(--sgt-gradient-accent-end));
+  background-repeat:no-repeat;
+  background-position:left bottom;
+  background-size:100% 2px;
+  padding:7px 2px 9px;
 }
 
-/* Decorative accent only: the page and its sections retain their solid theme surfaces. */
+/* A tiny decorative mark is the only place using the full accent gradient. */
 .landing-visual-accent-two {
-  background:linear-gradient(135deg,var(--sgt-color-accent) 0%,color-mix(in srgb,var(--sgt-color-accent) 58%,var(--sgt-color-primary)) 100%);
+  background:linear-gradient(135deg,var(--sgt-gradient-accent-start),var(--sgt-gradient-accent-end));
+}
+
+/* Keep the team destination with the product signature in the footer. */
+.landing-new-footer {
+  justify-content:flex-start;
+  align-items:center;
+  gap:12px;
+}
+.landing-new-footer > span,
+.landing-new-footer button {
+  color:var(--sgt-color-text-muted);
+  font-family:inherit;
+  font-size:.68rem;
+  font-weight:650;
+  letter-spacing:0;
+  line-height:1.4;
+  text-transform:none;
+}
+.landing-new-footer > span:first-child {
+  color:var(--sgt-color-text);
+  font-weight:850;
+  letter-spacing:.1em;
+}
+.landing-new-footer button {
+  padding:4px 0;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+  text-decoration:underline;
+  text-decoration-color:transparent;
+  text-underline-offset:4px;
+  transition:color var(--sgt-motion-fast) var(--sgt-ease-standard),text-decoration-color var(--sgt-motion-fast) var(--sgt-ease-standard);
+}
+.landing-new-footer button:hover {
+  color:var(--sgt-color-primary);
+  text-decoration-color:currentColor;
+}
+@media(max-width:560px) {
+  .landing-new-footer { gap:8px 12px; }
 }
