@@ -25,12 +25,19 @@ function ThemeToggle({ tema, onToggle, className = '' }) {
   );
 }
 
+const titulosAbas = {
+  dashboard: 'Visão geral',
+  tarefas: 'Minhas tarefas',
+  notificacoes: 'Central de notificações',
+  perfil: 'Meu perfil'
+};
+
 export default function App() {
   const [usuarioLogado, setUsuarioLogado] = useState(null);
   const [telaPublica, setTelaPublica] = useState('home');
   const [abaAtiva, setAbaAtiva] = useState('dashboard');
   const [verificandoSessao, setVerificandoSessao] = useState(true);
-  const [tema, setTema] = useState(() => localStorage.getItem('sgt_theme') || 'claro');
+  const [tema, setTema] = useState(() => localStorage.getItem('sgt_theme') || 'escuro');
 
   useEffect(() => {
     document.documentElement.dataset.theme = tema;
@@ -135,39 +142,55 @@ export default function App() {
     );
   }
 
+  const iniciais = (usuarioLogado.nome || 'U')
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((parte) => parte[0])
+    .join('')
+    .toUpperCase();
+
   return (
     <div className="screen-transition" key={screenKey}>
       <div className="app-container">
         <aside className="sidebar" aria-label="Barra lateral do SGT">
           <div>
             <div className="sidebar-header"><h2>SGT</h2></div>
-            <nav aria-label="Navegação principal"><ul className="sidebar-menu">
-              <li className={abaAtiva === 'dashboard' ? 'active' : ''}>
-                <button type="button" aria-current={abaAtiva === 'dashboard' ? 'page' : undefined} onClick={() => setAbaAtiva('dashboard')}>Dashboard</button>
-              </li>
-              <li className={abaAtiva === 'tarefas' ? 'active' : ''}>
-                <button type="button" aria-current={abaAtiva === 'tarefas' ? 'page' : undefined} onClick={() => setAbaAtiva('tarefas')}>Tarefas</button>
-              </li>
-              <li className={abaAtiva === 'notificacoes' ? 'active' : ''}>
-                <button type="button" aria-current={abaAtiva === 'notificacoes' ? 'page' : undefined} onClick={() => setAbaAtiva('notificacoes')}>Notificações</button>
-              </li>
-              <li className={abaAtiva === 'perfil' ? 'active' : ''}>
-                <button type="button" aria-current={abaAtiva === 'perfil' ? 'page' : undefined} onClick={() => setAbaAtiva('perfil')}>Meu perfil</button>
-              </li>
-            </ul></nav>
+            <nav aria-label="Navegação principal">
+              <ul className="sidebar-menu">
+                <li className={abaAtiva === 'dashboard' ? 'active' : ''}>
+                  <button type="button" aria-current={abaAtiva === 'dashboard' ? 'page' : undefined} onClick={() => setAbaAtiva('dashboard')}>Visão geral</button>
+                </li>
+                <li className={abaAtiva === 'tarefas' ? 'active' : ''}>
+                  <button type="button" aria-current={abaAtiva === 'tarefas' ? 'page' : undefined} onClick={() => setAbaAtiva('tarefas')}>Tarefas</button>
+                </li>
+                <li className={abaAtiva === 'notificacoes' ? 'active' : ''}>
+                  <button type="button" aria-current={abaAtiva === 'notificacoes' ? 'page' : undefined} onClick={() => setAbaAtiva('notificacoes')}>Notificações</button>
+                </li>
+                <li className={abaAtiva === 'perfil' ? 'active' : ''}>
+                  <button type="button" aria-current={abaAtiva === 'perfil' ? 'page' : undefined} onClick={() => setAbaAtiva('perfil')}>Meu perfil</button>
+                </li>
+              </ul>
+            </nav>
           </div>
 
           <div className="sidebar-user">
             <button type="button" className="sidebar-profile-button" onClick={() => setAbaAtiva('perfil')}>
-              <span className="sidebar-avatar">{(usuarioLogado.nome || 'U').split(' ').filter(Boolean).slice(0, 2).map(p => p[0]).join('').toUpperCase()}</span>
-              <span><small>Usuário</small><strong>{usuarioLogado.nome || 'Usuário'}</strong><em>{usuarioLogado.turma || 'Turma não definida'}</em></span>
+              <span className="sidebar-avatar">{iniciais}</span>
+              <span><small>Conta conectada</small><strong>{usuarioLogado.nome || 'Usuário'}</strong><em>{usuarioLogado.turma || 'Turma não definida'}</em></span>
             </button>
             <ThemeToggle tema={tema} onToggle={alternarTema} />
-            <button onClick={handleLogout} className="logout-button">Sair</button>
+            <button onClick={handleLogout} className="logout-button" type="button">Sair da conta</button>
           </div>
         </aside>
 
         <main id="conteudo-principal" className="main-content">
+          <header className="app-topbar">
+            <span className="app-topbar-label">SGT <span aria-hidden="true">/</span> {titulosAbas[abaAtiva] || 'Área do estudante'}</span>
+            <time className="app-topbar-date" dateTime={new Date().toISOString()}>
+              {new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })}
+            </time>
+          </header>
           {abaAtiva === 'dashboard'
             ? <Dashboard />
             : abaAtiva === 'tarefas'
