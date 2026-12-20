@@ -6,15 +6,7 @@ const previewTasks = [
   { title: 'Preparar trabalho em grupo', meta: 'Sexta-feira', status: 'Pendente', state: 'pending' },
 ];
 
-const members = [
-  { number: '01', name: 'Antônio Nunes da Silva', rm: '99080', role: 'Desenvolvimento' },
-  { number: '04', name: 'Deryk Henry dos Santos Silva', rm: '99760', role: 'Desenvolvimento' },
-  { number: '05', name: 'Eloá Raquel Pereira Silva', rm: '95281', role: 'Desenvolvimento' },
-  { number: '06', name: 'Ester Beserra dos Santos', rm: '99877', role: 'Desenvolvimento' },
-  { number: '07', name: 'Ewerton Vagner da Silva', rm: '99750', role: 'Product Owner' },
-  { number: '28', name: 'Stephany dos Santos Bandeira', rm: '100423', role: 'Scrum Master' },
-];
-export default function Home({ onLogin, onCadastro, themeToggle }) {
+export default function Home({ onLogin, onCadastro, onMembers, themeToggle }) {
   return (
     <main id="conteudo-principal" className="home-page landing-page">
       <section className="landing-hero">
@@ -23,7 +15,7 @@ export default function Home({ onLogin, onCadastro, themeToggle }) {
             <img className="landing-brand-logo" src={logo} alt="" />
             <span className="landing-brand-copy"><strong>SGT</strong><small>Gestão da sua rotina acadêmica</small></span>
           </a>
-          <nav className="landing-header-actions" aria-label="Navegação principal"><a className="landing-team-nav" href="#membros">Nossa equipe</a>{themeToggle}<button type="button" className="btn-outline landing-login" onClick={onLogin}>Entrar</button></nav>
+          <nav className="landing-header-actions" aria-label="Navegação principal"><button type="button" className="landing-team-nav" onClick={onMembers}>Nossa equipe</button>{themeToggle}<button type="button" className="btn-outline landing-login" onClick={onLogin}>Entrar</button></nav>
         </header>
         <div className="landing-hero-layout" id="inicio">
           <div className="landing-content">
@@ -70,22 +62,7 @@ export default function Home({ onLogin, onCadastro, themeToggle }) {
           <article className="landing-feature"><span className="landing-feature-icon">◉</span><div><h3>Informações em um só lugar</h3><p>Acesse atualizações e informações importantes da sua rotina.</p></div><span className="landing-feature-arrow">↗</span></article>
         </div>
       </section>
-            <section className="landing-team-section" id="membros" aria-labelledby="landing-team-title">
-        <div className="landing-team-heading">
-          <div><span className="landing-section-eyebrow">QUEM ESTÁ POR TRÁS DO PROJETO</span><h2 id="landing-team-title">Conheça nossos membros.</h2></div>
-          <p>O SGT foi desenvolvido em equipe, reunindo diferentes responsabilidades para transformar uma ideia em uma ferramenta de organização acadêmica.</p>
-        </div>
-        <div className="landing-team-meta"><span>Projeto SGT — Sistema de Gerenciamento de Tarefas</span><span>Turma INF2GM <i /> Grupo 2</span></div>
-        <div className="landing-team-grid">
-          {members.map((member, index) => <article className="landing-member" key={member.rm} style={{ "--member-index": index }}>
-            <span className="landing-member-number">{member.number}</span>
-            <div className="landing-member-avatar" aria-hidden="true">{member.name.split(" ").slice(0, 2).map(part => part[0]).join("")}</div>
-            <div className="landing-member-info"><h3>{member.name}</h3><span>RM: {member.rm}</span></div>
-            <span className={member.role === "Desenvolvimento" ? "landing-member-role" : "landing-member-role is-special"}>{member.role}</span>
-          </article>)}
-        </div>
-      </section>
-      <footer className="landing-footer landing-new-footer"><span>SGT</span><span>Organize sua rotina de estudos.</span><button type="button" onClick={onLogin}>Entrar no sistema <b>→</b></button></footer>
+            <footer className="landing-footer landing-new-footer"><span>SGT</span><span>Organize sua rotina de estudos.</span><span className="landing-footer-signoff">Gestão da sua rotina acadêmica</span></footer>
     </main>
   );
 }
