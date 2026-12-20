@@ -1025,20 +1025,15 @@ html[data-theme="escuro"] .auth-page {
 
 /* Footer hierarchy: product signature first, independent team destination second. */
 .landing-new-footer {
-  justify-content:space-between;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
   align-items:center;
-  gap:28px;
+  column-gap:28px;
   padding-block:22px;
 }
-.landing-footer-brand {
-  display:flex;
-  align-items:baseline;
-  flex-wrap:wrap;
-  column-gap:18px;
-  row-gap:5px;
-  min-width:0;
-}
+.landing-footer-brand { display:contents; }
 .landing-footer-name {
+  justify-self:start;
   color:var(--sgt-color-text);
   font-size:.78rem;
   font-weight:850;
@@ -1046,13 +1041,16 @@ html[data-theme="escuro"] .auth-page {
   line-height:1.4;
 }
 .landing-footer-tagline {
+  justify-self:center;
+  text-align:center;
   color:var(--sgt-color-text-muted);
   font-size:.72rem;
   font-weight:550;
   letter-spacing:0;
   line-height:1.5;
 }
-.landing-footer-team-link {
+ .landing-footer-team-link {
+  justify-self:end;
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -1088,11 +1086,12 @@ html[data-theme="escuro"] .auth-page {
 }
 @media(max-width:560px) {
   .landing-new-footer {
-    align-items:flex-start;
-    flex-direction:column;
-    gap:16px;
+    grid-template-columns:1fr;
+    justify-items:center;
+    row-gap:13px;
     padding-block:18px;
   }
-  .landing-footer-brand { column-gap:12px; }
-  .landing-footer-team-link { align-self:flex-start; }
+  .landing-footer-name { justify-self:center; }
+  .landing-footer-tagline { grid-row:2; }
+  .landing-footer-team-link { justify-self:center; }
 }
