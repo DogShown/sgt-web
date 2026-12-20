@@ -1095,3 +1095,35 @@ html[data-theme="escuro"] .auth-page {
   .landing-footer-tagline { grid-row:2; }
   .landing-footer-team-link { justify-self:center; }
 }
+
+/* LANDING PAGE — theme-specific semantic palette.
+   Keeps SGT's ice-blue / amber identity while correcting text and action contrast. */
+.landing-page {
+  --sgt-color-primary: #326f94;
+  --sgt-color-primary-hover: #285c7b;
+  --sgt-color-primary-soft: #e6f1f7;
+  --sgt-color-accent: #875d20;
+  --sgt-color-accent-soft: #f5eddf;
+  --sgt-gradient-accent-start: #b7863e;
+  --sgt-gradient-accent-end: #326f94;
+  --sgt-color-text-muted: #647582;
+}
+html[data-theme="escuro"] .landing-page {
+  --sgt-color-primary: #8ecdf3;
+  --sgt-color-primary-hover: #b4e0fa;
+  --sgt-color-primary-soft: #233b4d;
+  --sgt-color-accent: #d6a85d;
+  --sgt-color-accent-soft: #3c3327;
+  --sgt-gradient-accent-start: #e0b66f;
+  --sgt-gradient-accent-end: #8ecdf3;
+  --sgt-color-text-muted: #91a2b1;
+}
+
+/* Primary action: readable text on both theme-specific blue tones. */
+.landing-actions .landing-signup { color: #ffffff !important; }
+html[data-theme="escuro"] .landing-actions .landing-signup { color: #10202a !important; }
+
+/* The completed-task check remains legible over the stronger light-theme blue. */
+.landing-task-check.is-done { color: #ffffff; }
+html[data-theme="escuro"] .landing-task-check.is-done { color: #10202a; }
+
