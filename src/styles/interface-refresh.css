@@ -1106,7 +1106,7 @@ html[data-theme="escuro"] .auth-page {
   --sgt-color-accent-soft: #f5eddf;
   --sgt-gradient-accent-start: #b7863e;
   --sgt-gradient-accent-end: #326f94;
-  --sgt-color-text-muted: #647582;
+  --sgt-color-text-muted: #5b6b77;
 }
 html[data-theme="escuro"] .landing-page {
   --sgt-color-primary: #8ecdf3;
