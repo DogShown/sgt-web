@@ -978,3 +978,16 @@ html[data-theme="escuro"] .auth-page {
 @media(max-width:900px){.members-page-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}}
 @media(max-width:560px){.landing-new-footer{flex-wrap:wrap;gap:8px 16px}.members-page-content{width:calc(100% - 34px)}.members-project-meta{flex-direction:column;gap:7px}.members-page-grid{grid-template-columns:1fr}.members-page-header{padding-inline:17px}.members-page-footer{padding-inline:17px}}
 @media(prefers-reduced-motion:reduce){.members-page-grid .landing-member{animation:none!important}}
+
+
+/* The two remaining footer labels share exactly the same typography and color. */
+.landing-new-footer > span:first-child,
+.landing-new-footer > span:nth-child(2) {
+  color:var(--sgt-color-text-muted);
+  font-family:inherit;
+  font-size:.68rem;
+  font-weight:650;
+  letter-spacing:0;
+  line-height:1.4;
+  text-transform:none;
+}
