@@ -1,47 +1,43 @@
 /* SGT — interface refresh based on the approved wireframes.
    Presentation-only layer: existing component behavior and service calls remain untouched. */
+
+/* Original SGT palette: Midnight Black, Soft Ice Blue, Warm Amber, Muted Violet */
 :root {
-  --sgt-color-canvas: #101a22;
-  --sgt-color-surface: #172630;
-  --sgt-color-surface-raised: #1d303b;
-  --sgt-color-surface-muted: #1d303b;
-  --sgt-color-surface-hover: #2b414d;
-  --sgt-color-text: #edf5f7;
-  --sgt-color-text-secondary: #c3dbe0;
-  --sgt-color-text-muted: #9eb4c0;
-  --sgt-color-primary: #58c4c1;
-  --sgt-color-primary-hover: #71d6df;
-  --sgt-color-primary-soft: #203d42;
-  --sgt-color-accent: #05b8cc;
-  --sgt-color-accent-soft: #203d42;
-  --sgt-color-border: #2b414d;
-  --sgt-color-border-strong: #425965;
-  --sgt-color-focus: #71d6df;
-  --sgt-shadow-sm: 0 2px 8px rgb(0 0 0 / 14%);
-  --sgt-shadow-md: 0 12px 30px rgb(0 0 0 / 18%);
-  --sgt-shadow-lg: 0 22px 60px rgb(0 0 0 / 25%);
+  --sgt-color-canvas: #111820;
+  --sgt-color-surface: #19232d;
+  --sgt-color-surface-raised: #202c38;
+  --sgt-color-surface-muted: #1b2732;
+  --sgt-color-surface-hover: #283746;
+  --sgt-color-text: #edf4f8;
+  --sgt-color-text-secondary: #c1d0dc;
+  --sgt-color-text-muted: #91a2b1;
+  --sgt-color-primary: #8ecdf3;
+  --sgt-color-primary-hover: #a9dcf8;
+  --sgt-color-primary-soft: #233b4d;
+  --sgt-color-accent: #d6a85d;
+  --sgt-color-accent-soft: #3c3327;
+  --sgt-color-border: #30404e;
+  --sgt-color-border-strong: #465969;
+  --sgt-color-focus: #8ecdf3;
 }
 html[data-theme="claro"] {
   color-scheme: light;
-  --sgt-color-canvas: #f1f5f9;
-  --sgt-color-surface: #fff;
-  --sgt-color-surface-raised: #fff;
-  --sgt-color-surface-muted: #f5f3f7;
-  --sgt-color-surface-hover: #eeeaf3;
-  --sgt-color-text: #011f2e;
-  --sgt-color-text-secondary: #475569;
-  --sgt-color-text-muted: #647789;
-  --sgt-color-primary: #037f8c;
-  --sgt-color-primary-hover: #02627a;
-  --sgt-color-primary-soft: #e5f5f3;
-  --sgt-color-accent: #05b8cc;
-  --sgt-color-accent-soft: #e5f5f3;
-  --sgt-color-border: #e2e8f0;
-  --sgt-color-border-strong: #cbd5e1;
-  --sgt-color-focus: #037f8c;
-  --sgt-shadow-sm: 0 2px 8px rgb(44 31 60 / 5%);
-  --sgt-shadow-md: 0 12px 30px rgb(44 31 60 / 7%);
-  --sgt-shadow-lg: 0 22px 60px rgb(44 31 60 / 10%);
+  --sgt-color-canvas: #f3f6f8;
+  --sgt-color-surface: #ffffff;
+  --sgt-color-surface-raised: #ffffff;
+  --sgt-color-surface-muted: #edf2f6;
+  --sgt-color-surface-hover: #e5edf3;
+  --sgt-color-text: #202c36;
+  --sgt-color-text-secondary: #526270;
+  --sgt-color-text-muted: #788895;
+  --sgt-color-primary: #4d91bb;
+  --sgt-color-primary-hover: #397da8;
+  --sgt-color-primary-soft: #e4f0f7;
+  --sgt-color-accent: #a9782e;
+  --sgt-color-accent-soft: #f5eddf;
+  --sgt-color-border: #dce4ea;
+  --sgt-color-border-strong: #c7d3dc;
+  --sgt-color-focus: #4d91bb;
 }
 html, body, #root { min-height: 100%; }
 body { background: var(--sgt-color-canvas) !important; color: var(--sgt-color-text) !important; }
@@ -954,4 +950,61 @@ html[data-theme="claro"] .auth-page .auth-card .sgt-button--primary:hover {
 }
 @media (max-width: 760px) {
   .auth-page .auth-form-panel { padding: 26px 22px !important; }
+}
+
+
+/* Authentication spacing: one spacing system only.
+   Clear legacy margins/paddings that were being added to grid gap. */
+.auth-page .auth-card,
+.auth-page .auth-card * { box-sizing: border-box; }
+.auth-page .auth-card form,
+.auth-page .auth-card form:has(.sgt-field) {
+  display: grid !important;
+  align-content: start;
+  gap: 14px !important;
+}
+.auth-page .auth-card form > .form-field,
+.auth-page .auth-card form > .sgt-field,
+.auth-page .auth-card form > div,
+.auth-page .auth-card form > label {
+  min-width: 0;
+  margin-block: 0 !important;
+}
+.auth-page .auth-card .form-field,
+.auth-page .auth-card .sgt-field {
+  display: grid !important;
+  gap: 6px !important;
+  margin: 0 !important;
+}
+.auth-page .auth-card .form-field > span,
+.auth-page .auth-card .sgt-label { margin: 0 !important; }
+.auth-page .auth-card .form-field input,
+.auth-page .auth-card .sgt-control { margin: 0 !important; }
+.auth-page .auth-card .form-options {
+  min-height: 22px;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.auth-page .auth-card form > button[type="submit"],
+.auth-page .auth-card form > .btn-primary,
+.auth-page .auth-card form > .sgt-button--primary {
+  margin: 2px 0 0 !important;
+}
+.auth-page .auth-card .auth-switch {
+  margin: 16px 0 0 !important;
+  padding: 0 !important;
+}
+.auth-page .auth-card > .back-link,
+.auth-page .auth-card > .cadastro-back {
+  margin: 0 0 20px !important;
+  padding: 0 !important;
+}
+.auth-page .auth-heading { margin: 0 0 22px !important; }
+.auth-page .auth-heading h2,
+.auth-page .auth-heading p { margin-block: 0 !important; }
+.auth-page .auth-heading p { margin-top: 7px !important; }
+.auth-page .auth-card .form-message { margin: 0 !important; }
+@media (max-width: 760px) {
+  .auth-page .auth-card form { gap: 13px !important; }
+  .auth-page .auth-heading { margin-bottom: 19px !important; }
 }
