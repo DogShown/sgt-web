@@ -991,20 +991,37 @@ html[data-theme="escuro"] .auth-page {
 }
 
 
-/* Warm amber is a deliberate secondary accent: time-sensitive details and academic follow-up. */
+/* Amber is an intentional gradient accent, never a page-level background. */
 .landing-task-status.status-pending {
   color:var(--sgt-color-warning);
   background:var(--sgt-color-warning-soft);
   border:1px solid color-mix(in srgb,var(--sgt-color-warning) 28%,transparent);
 }
+
+/* The amber feature icon uses a gradient in the glyph, keeping its surface neutral. */
 .landing-feature-icon.is-amber {
   color:var(--sgt-color-accent);
-  background:var(--sgt-color-accent-soft);
-  border:1px solid color-mix(in srgb,var(--sgt-color-accent) 24%,transparent);
+  background:transparent;
+  border:0;
+  background-image:linear-gradient(135deg,var(--sgt-color-accent) 8%,color-mix(in srgb,var(--sgt-color-accent) 62%,var(--sgt-color-primary)) 92%);
+  background-clip:text;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
 }
+
+/* A restrained gradient edge gives the date marker emphasis without filling its surface. */
 .landing-preview-date {
   color:var(--sgt-color-accent);
-  border-color:color-mix(in srgb,var(--sgt-color-accent) 32%,var(--sgt-color-border));
-  background:var(--sgt-color-accent-soft);
+  border:0;
+  background:transparent;
+  box-shadow:inset 0 -2px 0 transparent;
+  text-decoration:underline;
+  text-decoration-color:color-mix(in srgb,var(--sgt-color-accent) 70%,var(--sgt-color-primary));
+  text-decoration-thickness:2px;
+  text-underline-offset:5px;
 }
-.landing-visual-accent-two { background:var(--sgt-color-accent); }
+
+/* Decorative accent only: the page and its sections retain their solid theme surfaces. */
+.landing-visual-accent-two {
+  background:linear-gradient(135deg,var(--sgt-color-accent) 0%,color-mix(in srgb,var(--sgt-color-accent) 58%,var(--sgt-color-primary)) 100%);
+}
