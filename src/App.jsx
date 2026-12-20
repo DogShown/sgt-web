@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import Login from './components/Login';
 import Cadastro from './components/Cadastro';
 import Home from './components/Home';
+import Membros from './components/Membros';
 import Dashboard from './components/Dashboard';
 import GerenciadorTarefas from './components/GerenciadorTarefas';
 import Notificacoes from './components/Notificacoes';
@@ -131,10 +132,15 @@ export default function App() {
           />
         )}
 
+        {telaPublica === 'membros' && (
+          <Membros onVoltar={() => setTelaPublica('home')} />
+        )}
+
         {telaPublica === 'home' && (
           <Home
             onLogin={() => setTelaPublica('login')}
             onCadastro={() => setTelaPublica('cadastro')}
+            onMembers={() => setTelaPublica('membros')}
             themeToggle={<ThemeToggle className="landing-theme-toggle" tema={tema} onToggle={alternarTema} />}
           />
         )}
