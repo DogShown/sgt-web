@@ -1280,3 +1280,22 @@ html[data-theme="claro"] .auth-page .auth-card .sgt-button--primary {
     padding: 26px 22px !important;
   }
 }
+
+
+/* AUTH FINAL POLISH — remove the remaining card/frame outline entirely. */
+.auth-page > .auth-form-panel,
+.auth-page .auth-card {
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.auth-page .auth-card {
+  background: transparent !important;
+}
+html[data-theme="claro"] .auth-page .auth-card,
+html[data-theme="escuro"] .auth-page .auth-card {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
