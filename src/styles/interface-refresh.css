@@ -303,3 +303,290 @@ html[data-theme="claro"] .landing-footer { border-color:#ded8e5 !important; }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
 }
+
+
+/* =========================================================
+   THEME COHERENCE PATCH
+   Both themes apply to the complete application, not only cards.
+   ========================================================= */
+
+/* Shared surfaces and inherited text */
+html[data-theme="escuro"] body,
+html[data-theme="escuro"] #root,
+html[data-theme="escuro"] .screen-transition,
+html[data-theme="escuro"] .main-content,
+html[data-theme="escuro"] .app-container,
+html[data-theme="escuro"] .dashboard-page,
+html[data-theme="escuro"] .tasks-page,
+html[data-theme="escuro"] .notifications-page,
+html[data-theme="escuro"] .profile-page {
+  color: var(--sgt-color-text);
+  background: var(--sgt-color-canvas);
+}
+html[data-theme="claro"] body,
+html[data-theme="claro"] #root,
+html[data-theme="claro"] .screen-transition,
+html[data-theme="claro"] .main-content,
+html[data-theme="claro"] .app-container,
+html[data-theme="claro"] .dashboard-page,
+html[data-theme="claro"] .tasks-page,
+html[data-theme="claro"] .notifications-page,
+html[data-theme="claro"] .profile-page {
+  color: var(--sgt-color-text);
+  background: var(--sgt-color-canvas) !important;
+}
+
+/* Sidebar, navigation and account controls */
+html[data-theme="claro"] .sidebar {
+  color: #514b5d;
+  background: #e8e4ed !important;
+  border-color: #d8d1e1 !important;
+}
+html[data-theme="claro"] .sidebar-header h2,
+html[data-theme="claro"] .sidebar-profile-button strong {
+  color: #292431 !important;
+}
+html[data-theme="claro"] .sidebar-header::after,
+html[data-theme="claro"] .sidebar nav::before,
+html[data-theme="claro"] .sidebar-profile-button small,
+html[data-theme="claro"] .sidebar-profile-button em {
+  color: #82798e !important;
+}
+html[data-theme="claro"] .sidebar-menu li button {
+  color: #625a6d !important;
+  background: transparent;
+}
+html[data-theme="claro"] .sidebar-menu li button::before {
+  color: #827493 !important;
+}
+html[data-theme="claro"] .sidebar-menu li button:hover {
+  color: #382d48 !important;
+  background: #ddd6e8 !important;
+}
+html[data-theme="claro"] .sidebar-menu li.active button {
+  color: #65428f !important;
+  background: #ded2ed !important;
+  border-color: #c9b5df !important;
+  box-shadow: inset 3px 0 #956ac5 !important;
+}
+html[data-theme="claro"] .sidebar-menu li.active button::before {
+  color: #8055bb !important;
+}
+html[data-theme="claro"] .sidebar-user {
+  border-color: #d2cadc !important;
+}
+html[data-theme="claro"] .sidebar-profile-button:hover {
+  background: #ded9e6 !important;
+}
+html[data-theme="claro"] .sidebar-user .theme-toggle {
+  color: #51465f !important;
+  background: #f8f6fa !important;
+  border-color: #d4ccdf !important;
+}
+html[data-theme="claro"] .sidebar-user .logout-button {
+  color: #98515f !important;
+  background: transparent !important;
+  border-color: #e0cbd0 !important;
+}
+html[data-theme="claro"] .sidebar-user .logout-button:hover {
+  background: #f3e5e8 !important;
+}
+
+/* Top bar */
+html[data-theme="claro"] .app-topbar {
+  color: var(--sgt-color-text);
+  background: #faf9fc !important;
+  border-color: var(--sgt-color-border) !important;
+}
+html[data-theme="claro"] .app-topbar-label { color: #5f5969 !important; }
+html[data-theme="claro"] .app-topbar-date { color: #898392 !important; }
+
+/* Page titles and supporting copy */
+html[data-theme="claro"] .dashboard-header h1,
+html[data-theme="claro"] .tasks-header h1,
+html[data-theme="claro"] .page-header h1,
+html[data-theme="claro"] .profile-heading h1,
+html[data-theme="claro"] .card-heading h2,
+html[data-theme="claro"] .section-title-row h2,
+html[data-theme="claro"] .task-form-card h2,
+html[data-theme="claro"] .task-list-section h2,
+html[data-theme="claro"] .profile-summary h2,
+html[data-theme="claro"] .profile-panel h2,
+html[data-theme="claro"] .profile-danger h2 {
+  color: #292431 !important;
+}
+html[data-theme="claro"] .dashboard-header p,
+html[data-theme="claro"] .tasks-header p,
+html[data-theme="claro"] .page-header p,
+html[data-theme="claro"] .profile-heading p,
+html[data-theme="claro"] .card-heading p {
+  color: #777080 !important;
+}
+
+/* Task creation, filters and editable controls */
+html[data-theme="claro"] .task-form .form-field > span,
+html[data-theme="claro"] .profile-field,
+html[data-theme="claro"] .task-form label {
+  color: #5f5969 !important;
+}
+html[data-theme="claro"] .task-form input,
+html[data-theme="claro"] .task-form textarea,
+html[data-theme="claro"] .task-form select,
+html[data-theme="claro"] .profile-field input,
+html[data-theme="claro"] .auth-card .form-field input,
+html[data-theme="claro"] .auth-card .sgt-control {
+  color: #292431 !important;
+  background: #fff !important;
+  border-color: #d5cedd !important;
+}
+html[data-theme="claro"] .task-form input::placeholder,
+html[data-theme="claro"] .task-form textarea::placeholder,
+html[data-theme="claro"] .auth-card .form-field input::placeholder {
+  color: #9991a2 !important;
+}
+html[data-theme="claro"] .task-form input:focus,
+html[data-theme="claro"] .task-form textarea:focus,
+html[data-theme="claro"] .task-form select:focus,
+html[data-theme="claro"] .profile-field input:focus {
+  border-color: #956ac5 !important;
+  box-shadow: 0 0 0 3px rgb(149 106 197 / 14%) !important;
+}
+html[data-theme="claro"] .task-form input:disabled,
+html[data-theme="claro"] .profile-field input:disabled {
+  color: #898392 !important;
+  background: #f0edf3 !important;
+}
+
+/* Kanban columns and task cards */
+html[data-theme="claro"] .kanban-column {
+  background: #f7f5f9 !important;
+  border-color: #e1dbe8 !important;
+}
+html[data-theme="claro"] .kanban-column-header {
+  border-color: #e5dfeb !important;
+}
+html[data-theme="claro"] .kanban-column-title h3,
+html[data-theme="claro"] .task-title-wrap h3 {
+  color: #302a39 !important;
+}
+html[data-theme="claro"] .kanban-count {
+  color: #8055bb !important;
+  background: #eee6f6 !important;
+}
+html[data-theme="claro"] .kanban-empty-state {
+  color: #898392 !important;
+  background: #faf9fc !important;
+  border-color: #d8cfe2 !important;
+}
+html[data-theme="claro"] .task-card {
+  color: #302a39 !important;
+  background: #fff !important;
+  border-color: #e5dfeb !important;
+}
+html[data-theme="claro"] .task-title-wrap p,
+html[data-theme="claro"] .task-meta,
+html[data-theme="claro"] .task-date,
+html[data-theme="claro"] .task-status-label {
+  color: #81798b !important;
+}
+html[data-theme="claro"] .task-complete {
+  color: #70499e !important;
+  background: #f0e9f8 !important;
+  border-color: #d9c9e9 !important;
+}
+html[data-theme="claro"] .task-delete { color: #8a8292 !important; }
+
+/* Notifications and profile */
+html[data-theme="claro"] .notification-card {
+  color: #302a39 !important;
+  background: #fff !important;
+  border-color: #e3dce9 !important;
+}
+html[data-theme="claro"] .notification-card:hover {
+  background: #f8f4fb !important;
+  border-color: #c9b5df !important;
+}
+html[data-theme="claro"] .notification-copy strong { color: #302a39 !important; }
+html[data-theme="claro"] .notification-copy span,
+html[data-theme="claro"] .notification-time,
+html[data-theme="claro"] .push-note { color: #81798b !important; }
+html[data-theme="claro"] .profile-email,
+html[data-theme="claro"] .profile-panel > p,
+html[data-theme="claro"] .profile-danger p { color: #777080 !important; }
+html[data-theme="claro"] .profile-danger {
+  background: #fffafa !important;
+  border-color: #ead2d7 !important;
+}
+
+/* Auth pages use the same selected theme as the application */
+html[data-theme="claro"] .auth-page {
+  background: #f0eff3 !important;
+}
+html[data-theme="claro"] .auth-brand-panel {
+  background:
+    radial-gradient(ellipse at 65% 35%,rgba(149,106,197,.18),transparent 40%),
+    linear-gradient(145deg,#e6e0ec 0%,#d8d1e1 52%,#c9c0d5 100%) !important;
+}
+html[data-theme="claro"] .auth-brand-copy h1 { color: #292431 !important; }
+html[data-theme="claro"] .auth-brand-copy p,
+html[data-theme="claro"] .auth-benefits li,
+html[data-theme="claro"] .auth-brand-panel > small { color: #625a6d !important; }
+html[data-theme="claro"] .auth-form-panel {
+  background: #f0eff3 !important;
+}
+html[data-theme="claro"] .auth-card {
+  background: #fff !important;
+  border-color: #e0d9e8 !important;
+  box-shadow: 0 20px 55px rgb(44 31 60 / 9%) !important;
+}
+html[data-theme="claro"] .auth-heading h2 { color: #292431 !important; }
+html[data-theme="claro"] .auth-heading p,
+html[data-theme="claro"] .auth-switch { color: #777080 !important; }
+html[data-theme="claro"] .auth-card .form-field > span { color: #5f5969 !important; }
+html[data-theme="claro"] .auth-card .form-field input,
+html[data-theme="claro"] .auth-card .sgt-control {
+  color: #292431 !important;
+  background: #f8f6fa !important;
+  border-color: #d8d0e1 !important;
+}
+html[data-theme="claro"] .auth-card .form-field input::placeholder,
+html[data-theme="claro"] .auth-card .sgt-control::placeholder { color: #9991a2 !important; }
+html[data-theme="claro"] .auth-card .btn-primary,
+html[data-theme="claro"] .auth-card .sgt-button--primary {
+  color: #fff !important;
+  background: #292431 !important;
+  box-shadow: none !important;
+}
+
+/* Public landing page */
+html[data-theme="claro"] .landing-hero {
+  background:
+    radial-gradient(ellipse at 80% 18%,rgba(167,123,234,.12),transparent 32%),
+    linear-gradient(145deg,#f8f6fa 0%,#eeeaf3 65%,#e8e2ef 100%) !important;
+}
+html[data-theme="claro"] .landing-header { border-color: #e0d9e8 !important; }
+html[data-theme="claro"] .landing-brand-copy strong,
+html[data-theme="claro"] .landing-content h1 { color: #292431 !important; }
+html[data-theme="claro"] .landing-brand-copy small,
+html[data-theme="claro"] .landing-content > p,
+html[data-theme="claro"] .landing-footer { color: #777080 !important; }
+html[data-theme="claro"] .landing-kicker { color: #8055bb !important; }
+html[data-theme="claro"] .landing-content h1 span { color: #8055bb !important; }
+html[data-theme="claro"] .landing-actions .landing-existing-account,
+html[data-theme="claro"] .landing-login,
+html[data-theme="claro"] .landing-theme-toggle {
+  color: #51465f !important;
+  background: #fff !important;
+  border-color: #d8d0e1 !important;
+}
+html[data-theme="claro"] .landing-footer { border-color: #e0d9e8 !important; }
+
+/* Consistent transition for the complete UI */
+html, body, #root, .screen-transition, .app-container, .sidebar, .main-content,
+.app-topbar, .dashboard-page, .tasks-page, .notifications-page, .profile-page,
+.stat-card, .dashboard-card, .task-form-card, .task-list-section, .kanban-column,
+.task-card, .notification-card, .profile-panel, .profile-summary, .profile-danger,
+.auth-page, .auth-brand-panel, .auth-form-panel, .auth-card, .landing-hero,
+.landing-header, .landing-footer, .sidebar-menu li button, .theme-toggle {
+  transition: background-color .22s ease, color .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
