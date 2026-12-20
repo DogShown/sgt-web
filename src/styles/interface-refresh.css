@@ -1023,41 +1023,73 @@ html[data-theme="escuro"] .auth-page {
   background:linear-gradient(135deg,var(--sgt-gradient-accent-start),var(--sgt-gradient-accent-end));
 }
 
-/* Keep the team destination with the product signature in the footer. */
+/* Footer hierarchy: product signature first, independent team destination second. */
 .landing-new-footer {
-  justify-content:flex-start;
+  justify-content:space-between;
   align-items:center;
-  gap:12px;
+  gap:28px;
+  padding-block:22px;
 }
-.landing-new-footer > span,
-.landing-new-footer button {
-  color:var(--sgt-color-text-muted);
-  font-family:inherit;
-  font-size:.68rem;
-  font-weight:650;
-  letter-spacing:0;
-  line-height:1.4;
-  text-transform:none;
+.landing-footer-brand {
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  column-gap:18px;
+  row-gap:5px;
+  min-width:0;
 }
-.landing-new-footer > span:first-child {
+.landing-footer-name {
   color:var(--sgt-color-text);
+  font-size:.78rem;
   font-weight:850;
-  letter-spacing:.1em;
+  letter-spacing:.12em;
+  line-height:1.4;
 }
-.landing-new-footer button {
-  padding:4px 0;
-  border:0;
-  background:transparent;
-  cursor:pointer;
-  text-decoration:underline;
-  text-decoration-color:transparent;
-  text-underline-offset:4px;
-  transition:color var(--sgt-motion-fast) var(--sgt-ease-standard),text-decoration-color var(--sgt-motion-fast) var(--sgt-ease-standard);
+.landing-footer-tagline {
+  color:var(--sgt-color-text-muted);
+  font-size:.72rem;
+  font-weight:550;
+  letter-spacing:0;
+  line-height:1.5;
 }
-.landing-new-footer button:hover {
+.landing-footer-team-link {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  flex:0 0 auto;
+  min-height:38px;
+  padding:0 15px;
+  border:1px solid var(--sgt-color-border-strong);
+  border-radius:999px;
   color:var(--sgt-color-primary);
-  text-decoration-color:currentColor;
+  background:var(--sgt-color-surface);
+  font:650 .72rem/1.2 inherit;
+  cursor:pointer;
+  transition:color var(--sgt-motion-fast) var(--sgt-ease-standard),background-color var(--sgt-motion-fast) var(--sgt-ease-standard),border-color var(--sgt-motion-fast) var(--sgt-ease-standard),transform var(--sgt-motion-fast) var(--sgt-ease-standard);
+}
+.landing-footer-team-link span {
+  font-size:.9rem;
+  line-height:1;
+  transition:transform var(--sgt-motion-fast) var(--sgt-ease-standard);
+}
+.landing-footer-team-link:hover {
+  color:var(--sgt-color-text);
+  background:var(--sgt-color-primary-soft);
+  border-color:var(--sgt-color-primary);
+}
+.landing-footer-team-link:hover span { transform:translate(2px,-2px); }
+.landing-footer-team-link:focus-visible {
+  outline:2px solid var(--sgt-color-primary);
+  outline-offset:3px;
 }
 @media(max-width:560px) {
-  .landing-new-footer { gap:8px 12px; }
+  .landing-new-footer {
+    align-items:flex-start;
+    flex-direction:column;
+    gap:16px;
+    padding-block:18px;
+  }
+  .landing-footer-brand { column-gap:12px; }
+  .landing-footer-team-link { align-self:flex-start; }
 }
