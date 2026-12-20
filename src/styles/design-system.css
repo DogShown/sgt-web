@@ -7,6 +7,9 @@
 :root {
   color-scheme: light;
 
+  /* Superfície externa da autenticação */
+  --sgt-auth-page-bg: #ffffff;
+
   /* Superfícies */
   --sgt-color-canvas: #f3f6f8;
   --sgt-color-surface: #ffffff;
@@ -112,6 +115,7 @@
 html[data-theme="escuro"] {
   color-scheme: dark;
 
+  --sgt-auth-page-bg: #000000;
   --sgt-color-canvas: #111820;
   --sgt-color-surface: #19232d;
   --sgt-color-surface-raised: #202c38;
