@@ -1064,7 +1064,10 @@ html[data-theme="escuro"] .auth-page {
   border-radius:999px;
   color:var(--sgt-color-primary);
   background:var(--sgt-color-surface);
-  font:650 .72rem/1.2 inherit;
+  font-family:inherit;
+  font-size:.72rem;
+  font-weight:650;
+  line-height:1.2;
   cursor:pointer;
   transition:color var(--sgt-motion-fast) var(--sgt-ease-standard),background-color var(--sgt-motion-fast) var(--sgt-ease-standard),border-color var(--sgt-motion-fast) var(--sgt-ease-standard),transform var(--sgt-motion-fast) var(--sgt-ease-standard);
 }
