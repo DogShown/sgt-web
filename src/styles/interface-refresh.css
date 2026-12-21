@@ -1136,3 +1136,20 @@ html[data-theme="escuro"] .landing-hero {
   background: #111820 !important;
   background-image: none !important;
 }
+
+
+/* Landing resources: a distinct, full-width surface to separate it from the hero. */
+.landing-features {
+  width: 100%;
+  box-sizing: border-box;
+  padding: clamp(58px, 8vw, 100px) clamp(22px, 5vw, 76px);
+  background: #f3f6f8;
+}
+html[data-theme="escuro"] .landing-features {
+  background: #17232d;
+}
+@media (max-width: 560px) {
+  .landing-features {
+    padding: 55px 17px;
+  }
+}
