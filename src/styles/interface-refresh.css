@@ -1127,3 +1127,12 @@ html[data-theme="escuro"] .landing-actions .landing-signup { color: #10202a !imp
 .landing-task-check.is-done { color: #ffffff; }
 html[data-theme="escuro"] .landing-task-check.is-done { color: #10202a; }
 
+
+
+/* Landing dark canvas: match the balanced surface used by the members page. */
+html[data-theme="escuro"] .landing-page,
+html[data-theme="escuro"] .home-page,
+html[data-theme="escuro"] .landing-hero {
+  background: #111820 !important;
+  background-image: none !important;
+}
