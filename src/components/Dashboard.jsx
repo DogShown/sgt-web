@@ -111,9 +111,11 @@ export default function Dashboard({ onNavigateTasks }) {
         <div className="dashboard-welcome-copy">
           <p className="dashboard-eyebrow">SUA ROTINA ACADÊMICA</p>
           <h1>{saudacao}{primeiroNome ? ', ' + primeiroNome : ''}!</h1>
+          <time className="dashboard-current-date" dateTime={new Date().toISOString()}>
+            {new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })}
+          </time>
           <p>Vamos deixar suas atividades em dia? Aqui está o que merece sua atenção.</p>
         </div>
-        {usuario.turma && <span className="dashboard-class">{usuario.turma}</span>}
       </header>
 
       {erro && (
@@ -200,16 +202,6 @@ export default function Dashboard({ onNavigateTasks }) {
         )}
       </section>
 
-      <section className="dashboard-quick-access" aria-label="Acesso rápido">
-        <div>
-          <p className="dashboard-section-kicker">CONTINUE DE ONDE PAROU</p>
-          <h2>Precisa organizar outra atividade?</h2>
-          <p>Consulte suas tarefas, acompanhe os status e mantenha seus prazos em ordem.</p>
-        </div>
-        <button type="button" onClick={onNavigateTasks}>
-          Ir para minhas tarefas <span aria-hidden="true">→</span>
-        </button>
-      </section>
     </div>
   );
 }
