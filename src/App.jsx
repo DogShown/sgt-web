@@ -8,6 +8,7 @@ import GerenciadorTarefas from './components/GerenciadorTarefas';
 import Notificacoes from './components/Notificacoes';
 import Perfil from './components/Perfil';
 import api from './services/api';
+import logo from './assets/logo.jpg';
 
 function ThemeToggle({ tema, onToggle, className = '' }) {
   const escuro = tema === 'escuro';
@@ -106,7 +107,7 @@ export default function App() {
     return (
       <div className="session-loading">
         <div className="session-loader-card" role="status" aria-live="polite">
-          <div className="session-loader-logo">✓</div>
+          <div className="session-loader-logo"><img src={logo} alt="" /></div>
           <strong>SGT</strong>
           <span>Preparando seu espaço...</span>
           <div className="session-loader-dots" aria-hidden="true"><i /><i /><i /></div>
