@@ -1322,3 +1322,19 @@ html[data-theme="escuro"] .landing-theme-toggle .theme-toggle-moon { color: #fff
   padding: 6px !important;
   min-width: 42px;
 }
+
+/* Match the sliding theme control to the accent color used in the hero title. */
+html[data-theme="claro"] .landing-theme-toggle .theme-toggle-track {
+  background: #e6f1f7;
+}
+html[data-theme="claro"] .landing-theme-toggle .theme-toggle-thumb {
+  background: #326f94;
+  box-shadow: 0 1px 5px rgba(50,111,148,.28);
+}
+html[data-theme="escuro"] .landing-theme-toggle .theme-toggle-track {
+  background: #233b4d;
+}
+html[data-theme="escuro"] .landing-theme-toggle .theme-toggle-thumb {
+  background: #8ecdf3;
+  box-shadow: 0 1px 5px rgba(0,0,0,.28);
+}
