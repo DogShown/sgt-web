@@ -1161,3 +1161,42 @@ html[data-theme="escuro"] .auth-page {
   background: #111820 !important;
   background-image: none !important;
 }
+
+
+/* Authentication navigation: persistent, visible route back to the landing page. */
+.auth-page > .auth-home-link {
+  position: absolute;
+  z-index: 5;
+  top: 28px;
+  left: clamp(20px, 4vw, 56px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--sgt-color-border-strong);
+  border-radius: 999px;
+  color: var(--sgt-color-text-secondary);
+  background: var(--sgt-color-surface);
+  font: 650 .78rem var(--sgt-font-sans);
+  cursor: pointer;
+  transition: color .18s ease, border-color .18s ease, background-color .18s ease;
+}
+.auth-page > .auth-home-link:hover {
+  color: var(--sgt-color-primary);
+  border-color: var(--sgt-color-primary);
+  background: var(--sgt-color-primary-soft);
+}
+.auth-page > .auth-home-link:focus-visible {
+  outline: 2px solid var(--sgt-color-focus);
+  outline-offset: 3px;
+}
+@media (max-width: 560px) {
+  .auth-page > .auth-home-link {
+    top: 16px;
+    left: 16px;
+    min-height: 38px;
+    padding-inline: 11px;
+    font-size: .72rem;
+  }
+}
