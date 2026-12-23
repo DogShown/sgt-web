@@ -19,7 +19,6 @@ export default function Home({ onLogin, onCadastro, onMembers, themeToggle }) {
         </header>
         <div className="landing-hero-layout" id="inicio">
           <div className="landing-content">
-            <span className="landing-kicker"><span aria-hidden="true" /> ORGANIZAÇÃO ACADÊMICA</span>
             <h1>Sua rotina.<span>Seu ritmo. Seu controle.</span></h1>
             <p>Organize suas tarefas, acompanhe seus prazos e tenha uma visão mais clara da sua jornada acadêmica em um só lugar.</p>
             <div className="landing-actions">
