@@ -144,7 +144,7 @@ export default function Dashboard({ onNavigateTasks }) {
           <time className="dashboard-current-date" dateTime={dataBrasilia.iso}>
             {dataBrasilia.texto}
           </time>
-          <p>Vamos deixar suas atividades em dia? Aqui está o que merece sua atenção.</p>
+          <p className="dashboard-welcome-description">Vamos deixar suas atividades em dia? Aqui está o que merece sua atenção.</p>
         </div>
       </header>
 
