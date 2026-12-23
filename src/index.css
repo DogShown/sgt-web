@@ -289,7 +289,7 @@ button { cursor: pointer; }
 .auth-brand-copy h1 { margin: 8px 0 20px; font-size: clamp(2rem, 3.8vw, 3.2rem); line-height: 1.08; letter-spacing: -.035em; }
 .auth-brand-copy p { color: #c3dbe0; line-height: 1.7; }
 .auth-benefits { list-style: none; margin-top: 28px; display: grid; gap: 13px; padding: 0; }
-.auth-benefits li::before { content: "S"; margin-right: 10px; color: #5bd5df; font-weight: 800; }
+.auth-benefits li::before { content: "✓"; margin-right: 10px; color: #5bd5df; font-weight: 800; }
 .auth-brand-panel > small { color: #7fa7b0; }
 
 .auth-form-panel { min-height: 100vh; display: grid; place-items: center; padding: 42px; background: #f7fafb; }
@@ -906,7 +906,7 @@ button:disabled {
 }
 
 .sidebar-header h2::before {
-  content: "✓";
+  content: "S";
   width: 30px;
   height: 30px;
   display: grid;
