@@ -1197,3 +1197,33 @@ html[data-theme="escuro"] .auth-page {
     font-size: .78rem;
   }
 }
+
+
+/* Landing hero eyebrow: integrate the label with the page typography instead of
+   presenting it as a separate pill or badge. */
+.landing-page .landing-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--sgt-color-text-muted);
+  background: transparent;
+  box-shadow: none;
+  font-family: var(--sgt-font-sans);
+  font-size: .68rem;
+  font-weight: 750;
+  line-height: 1.4;
+  letter-spacing: .17em;
+}
+.landing-page .landing-kicker > span {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sgt-color-accent);
+}
