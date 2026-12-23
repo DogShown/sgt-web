@@ -172,20 +172,20 @@ export default function App() {
       <div className="app-container">
         <aside className="sidebar" aria-label="Barra lateral do SGT">
           <div>
-            <div className="sidebar-header"><h2>SGT</h2></div>
+            <div className="sidebar-header"><img className="sidebar-brand-logo" src={logo} alt="SGT" /></div>
             <nav aria-label="Navegação principal">
               <ul className="sidebar-menu">
                 <li className={abaAtiva === 'dashboard' ? 'active' : ''}>
-                  <button type="button" aria-current={abaAtiva === 'dashboard' ? 'page' : undefined} onClick={() => setAbaAtiva('dashboard')}>Visão geral</button>
+                  <button type="button" aria-current={abaAtiva === 'dashboard' ? 'page' : undefined} onClick={() => setAbaAtiva('dashboard')}><span>Visão geral</span></button>
                 </li>
                 <li className={abaAtiva === 'tarefas' ? 'active' : ''}>
-                  <button type="button" aria-current={abaAtiva === 'tarefas' ? 'page' : undefined} onClick={() => setAbaAtiva('tarefas')}>Tarefas</button>
+                  <button type="button" aria-current={abaAtiva === 'tarefas' ? 'page' : undefined} onClick={() => setAbaAtiva('tarefas')}><span>Tarefas</span></button>
                 </li>
                 <li className={abaAtiva === 'notificacoes' ? 'active' : ''}>
-                  <button type="button" aria-current={abaAtiva === 'notificacoes' ? 'page' : undefined} onClick={() => setAbaAtiva('notificacoes')}>Notificações</button>
+                  <button type="button" aria-current={abaAtiva === 'notificacoes' ? 'page' : undefined} onClick={() => setAbaAtiva('notificacoes')}><span>Notificações</span></button>
                 </li>
                 <li className={abaAtiva === 'perfil' ? 'active' : ''}>
-                  <button type="button" aria-current={abaAtiva === 'perfil' ? 'page' : undefined} onClick={() => setAbaAtiva('perfil')}>Meu perfil</button>
+                  <button type="button" aria-current={abaAtiva === 'perfil' ? 'page' : undefined} onClick={() => setAbaAtiva('perfil')}><span>Meu perfil</span></button>
                 </li>
               </ul>
             </nav>
@@ -202,7 +202,7 @@ export default function App() {
 
         <main id="conteudo-principal" className="main-content">
           <header className="app-topbar">
-            <span className="app-topbar-label">SGT <span aria-hidden="true">/</span> {titulosAbas[abaAtiva] || 'Área do estudante'}</span>
+            <span className="app-topbar-label"><img src={logo} alt="" /><span>{titulosAbas[abaAtiva] || 'Área do estudante'}</span></span>
             <ThemeToggle className="landing-theme-toggle app-theme-toggle" tema={tema} onToggle={alternarTema} />
           </header>
           {abaAtiva === 'dashboard'
