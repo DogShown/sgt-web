@@ -1153,3 +1153,11 @@ html[data-theme="escuro"] .landing-features {
     padding: 55px 17px;
   }
 }
+
+
+/* Authentication pages: use the same dark canvas as the Nossa Equipe page. */
+html[data-theme="escuro"] .auth-page {
+  --sgt-auth-page-bg: #111820;
+  background: #111820 !important;
+  background-image: none !important;
+}
