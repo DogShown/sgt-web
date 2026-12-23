@@ -195,7 +195,6 @@ export default function App() {
               <span className="sidebar-avatar">{iniciais}</span>
               <span><small>Conta conectada</small><strong>{usuarioLogado.nome || 'Usuário'}</strong><em>{usuarioLogado.turma || 'Turma não definida'}</em></span>
             </button>
-            <ThemeToggle className="landing-theme-toggle app-theme-toggle" tema={tema} onToggle={alternarTema} />
             <button onClick={handleLogout} className="logout-button" type="button">Sair da conta</button>
           </div>
         </aside>
@@ -203,9 +202,7 @@ export default function App() {
         <main id="conteudo-principal" className="main-content">
           <header className="app-topbar">
             <span className="app-topbar-label">SGT <span aria-hidden="true">/</span> {titulosAbas[abaAtiva] || 'Área do estudante'}</span>
-            <time className="app-topbar-date" dateTime={new Date().toISOString()}>
-              {new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })}
-            </time>
+            <ThemeToggle className="landing-theme-toggle app-theme-toggle" tema={tema} onToggle={alternarTema} />
           </header>
           {abaAtiva === 'dashboard'
             ? <Dashboard onNavigateTasks={() => setAbaAtiva('tarefas')} />
