@@ -195,7 +195,7 @@ export default function App() {
               <span className="sidebar-avatar">{iniciais}</span>
               <span><small>Conta conectada</small><strong>{usuarioLogado.nome || 'Usuário'}</strong><em>{usuarioLogado.turma || 'Turma não definida'}</em></span>
             </button>
-            <ThemeToggle tema={tema} onToggle={alternarTema} />
+            <ThemeToggle className="landing-theme-toggle app-theme-toggle" tema={tema} onToggle={alternarTema} />
             <button onClick={handleLogout} className="logout-button" type="button">Sair da conta</button>
           </div>
         </aside>
