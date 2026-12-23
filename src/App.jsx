@@ -208,7 +208,7 @@ export default function App() {
             </time>
           </header>
           {abaAtiva === 'dashboard'
-            ? <Dashboard />
+            ? <Dashboard onNavigateTasks={() => setAbaAtiva('tarefas')} />
             : abaAtiva === 'tarefas'
               ? <GerenciadorTarefas />
               : abaAtiva === 'notificacoes'
