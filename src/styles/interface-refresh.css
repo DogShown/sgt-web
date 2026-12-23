@@ -2178,3 +2178,30 @@ html[data-theme="escuro"] .sidebar {
     flex-basis: 58px !important;
   }
 }
+
+
+/* Marca concentrada na navegação lateral; cabeçalho mostra apenas a página atual. */
+.sidebar .sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.sidebar .sidebar-brand-name {
+  color: var(--sgt-color-text);
+  font-size: 1.05rem;
+  font-weight: 750;
+  letter-spacing: .015em;
+  line-height: 1;
+}
+.app-topbar .app-topbar-label {
+  gap: 0;
+}
+@media (max-width: 1100px) {
+  .sidebar .sidebar-header { gap: 0; }
+  .sidebar .sidebar-brand-name { display: none; }
+}
+@media (max-width: 760px) {
+  .sidebar .sidebar-header { gap: 9px; }
+  .sidebar .sidebar-brand-name { display: inline; font-size: .98rem; }
+}
