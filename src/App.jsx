@@ -172,7 +172,7 @@ export default function App() {
       <div className="app-container">
         <aside className="sidebar" aria-label="Barra lateral do SGT">
           <div>
-            <div className="sidebar-header"><img className="sidebar-brand-logo" src={logo} alt="SGT" /></div>
+            <div className="sidebar-header"><img className="sidebar-brand-logo" src={logo} alt="" /><span className="sidebar-brand-name">SGT</span></div>
             <nav aria-label="Navegação principal">
               <ul className="sidebar-menu">
                 <li className={abaAtiva === 'dashboard' ? 'active' : ''}>
@@ -202,7 +202,7 @@ export default function App() {
 
         <main id="conteudo-principal" className="main-content">
           <header className="app-topbar">
-            <span className="app-topbar-label"><img src={logo} alt="" /><span>{titulosAbas[abaAtiva] || 'Área do estudante'}</span></span>
+            <span className="app-topbar-label">{titulosAbas[abaAtiva] || 'Área do estudante'}</span>
             <ThemeToggle className="landing-theme-toggle app-theme-toggle" tema={tema} onToggle={alternarTema} />
           </header>
           {abaAtiva === 'dashboard'
