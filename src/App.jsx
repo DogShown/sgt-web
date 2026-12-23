@@ -127,6 +127,7 @@ export default function App() {
 
         {telaPublica === 'cadastro' && (
           <Cadastro
+            onVoltarHome={() => setTelaPublica('home')}
             onVoltarLogin={() => setTelaPublica('login')}
             onCadastroSucesso={() => setTelaPublica('login')}
           />
