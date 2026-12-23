@@ -25,7 +25,7 @@ export default function Home({ onLogin, onCadastro, onMembers, themeToggle }) {
               <button type="button" className="btn-primary landing-signup" onClick={onCadastro}>Criar minha conta <span aria-hidden="true">→</span></button>
               <button type="button" className="btn-outline landing-existing-account" onClick={onLogin}>Entrar na minha conta</button>
             </div>
-            <div className="landing-trust-note"><span className="landing-trust-mark" aria-hidden="true">✓</span><span>Um espaço único para planejar, acompanhar e evoluir.</span></div>
+            <div className="landing-trust-note"><span className="landing-trust-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" /><path d="m8 12 2.5 2.5L16.5 8.5" /></svg></span><span>Um espaço único para planejar, acompanhar e evoluir.</span></div>
           </div>
           <div className="landing-product-visual" aria-label="Prévia ilustrativa do sistema SGT">
             <div className="landing-orbit landing-orbit-one" aria-hidden="true" /><div className="landing-orbit landing-orbit-two" aria-hidden="true" />
