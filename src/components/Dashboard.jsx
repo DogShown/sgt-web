@@ -1,4 +1,27 @@
 import React, { useEffect, useMemo, useState } from 'react';
+
+const FUSO_BRASILIA = 'America/Sao_Paulo';
+
+const dataAtualBrasilia = () => {
+  const agora = new Date();
+  const partes = new Intl.DateTimeFormat('en-CA', {
+    timeZone: FUSO_BRASILIA,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).formatToParts(agora);
+  const valores = Object.fromEntries(partes.map(({ type, value }) => [type, value]));
+  return {
+    iso: valores.year + '-' + valores.month + '-' + valores.day,
+    texto: new Intl.DateTimeFormat('pt-BR', {
+      timeZone: FUSO_BRASILIA,
+      weekday: 'long',
+      day: '2-digit',
+      month: 'long',
+      year: 'numeric'
+    }).format(agora)
+  };
+};
 import { tarefaService } from '../services/tarefaService';
 
 const STATUS_CONCLUIDOS = ['CONCLUIDA', 'CONCLUIDA_NO_PRAZO', 'CONCLUIDA_COM_ATRASO'];
@@ -51,6 +74,7 @@ export default function Dashboard({ onNavigateTasks }) {
   const [tarefas, setTarefas] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState('');
+  const [dataBrasilia, setDataBrasilia] = useState(dataAtualBrasilia);
 
   const carregarTarefas = async () => {
     try {
@@ -67,6 +91,12 @@ export default function Dashboard({ onNavigateTasks }) {
 
   useEffect(() => {
     carregarTarefas();
+  }, []);
+
+  useEffect(() => {
+    const atualizarData = () => setDataBrasilia(dataAtualBrasilia());
+    const intervalo = window.setInterval(atualizarData, 60 * 1000);
+    return () => window.clearInterval(intervalo);
   }, []);
 
   const resumo = useMemo(() => {
@@ -111,8 +141,8 @@ export default function Dashboard({ onNavigateTasks }) {
         <div className="dashboard-welcome-copy">
           <p className="dashboard-eyebrow">SUA ROTINA ACADÊMICA</p>
           <h1>{saudacao}{primeiroNome ? ', ' + primeiroNome : ''}!</h1>
-          <time className="dashboard-current-date" dateTime={new Date().toISOString()}>
-            {new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })}
+          <time className="dashboard-current-date" dateTime={dataBrasilia.iso}>
+            {dataBrasilia.texto}
           </time>
           <p>Vamos deixar suas atividades em dia? Aqui está o que merece sua atenção.</p>
         </div>
