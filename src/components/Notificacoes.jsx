@@ -91,11 +91,11 @@ export default function Notificacoes() {
       </header>
       <section className="notifications-list">
         {carregando ? <div className="notifications-empty">Carregando notificações...</div> :
-          notificacoes.length === 0 ? <div className="notifications-empty"><span>✓</span><h2>Nenhuma notificação</h2><p>Quando houver uma tarefa próxima, atrasada ou concluída, ela aparecerá aqui.</p></div> :
+          notificacoes.length === 0 ? <div className="notifications-empty"><span className="notifications-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" /></svg></span><h2>Nenhuma notificação</h2><p>Quando houver uma tarefa próxima, atrasada ou concluída, ela aparecerá aqui.</p></div> :
           notificacoes.map(n => {
             const lida = lidas.includes(n.id);
             return <button type="button" className={'notification-card ' + (lida ? 'read' : '')} key={n.id} onClick={() => marcarLida(n.id)}>
-              <span className={'notification-icon ' + n.tipo} aria-hidden="true">{n.tipo === 'danger' ? '!' : n.tipo === 'warning' ? '◷' : '✓'}</span>
+              <span className={'notification-icon ' + n.tipo} aria-hidden="true">{n.tipo === 'danger' ? <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" /><path d="M12 7v6m0 4h.01" /></svg> : n.tipo === 'warning' ? <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg> : <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" /><path d="m8 12 2.5 2.5L16 9" /></svg>}</span>
               <span className="notification-copy"><strong>{n.titulo}</strong><span>{n.texto}</span></span>
               <span className="notification-time">{n.horario}</span>
               {!lida && <span className="notification-unread" aria-label="Não lida" />}
