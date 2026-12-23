@@ -1312,3 +1312,13 @@ html[data-theme="escuro"] .landing-theme-toggle .theme-toggle-moon { color: #fff
     transition: none !important;
   }
 }
+
+/* The landing-page theme switch uses icons only; keep the label on other screens. */
+.landing-header-actions .landing-theme-toggle .theme-toggle-label {
+  display: none !important;
+}
+.landing-header-actions .landing-theme-toggle {
+  gap: 0;
+  padding: 6px !important;
+  min-width: 42px;
+}
