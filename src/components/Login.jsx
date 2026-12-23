@@ -32,6 +32,7 @@ export default function Login({ onLoginSucesso, onCadastro, onVoltarHome }) {
 
   return (
     <main id="conteudo-principal" className="auth-page" aria-labelledby="login-titulo">
+      <button type="button" className="auth-home-link" onClick={onVoltarHome}>← Voltar para a página inicial</button>
       <section className="auth-brand-panel">
         <img className="auth-brand-logo" src={logo} alt="SGT - Sistema de Gestão de Tarefas" />
 
@@ -50,7 +51,6 @@ export default function Login({ onLoginSucesso, onCadastro, onVoltarHome }) {
 
       <section className="auth-form-panel">
         <div className="auth-card">
-          <button type="button" className="back-link" onClick={onVoltarHome}>← Voltar para início</button>
           <div className="auth-heading">
             <h2 id="login-titulo">Bem-vindo de volta!</h2>
             <p>Entre na sua conta para continuar.</p>
