@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { loginService } from '../services/loginServices';
 import logo from '../assets/logocanuflada.jpg';
 
-export default function Cadastro({ onVoltarLogin, onCadastroSucesso }) {
+export default function Cadastro({ onVoltarHome, onVoltarLogin, onCadastroSucesso }) {
   const [nome, setNome] = useState('');
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
@@ -42,6 +42,7 @@ export default function Cadastro({ onVoltarLogin, onCadastroSucesso }) {
 
   return (
     <main id="conteudo-principal" className="auth-page" aria-labelledby="cadastro-titulo">
+      <button type="button" className="auth-home-link" onClick={onVoltarHome}>← Voltar para a página inicial</button>
       <section className="auth-brand-panel">
         <img className="auth-brand-logo" src={logo} alt="SGT - Sistema de Gestão de Tarefas" />
 
