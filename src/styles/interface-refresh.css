@@ -1227,3 +1227,88 @@ html[data-theme="escuro"] .auth-page {
   border-radius: 50%;
   background: var(--sgt-color-accent);
 }
+
+
+/* Landing theme switch — sliding sun/moon control */
+.landing-header-actions .landing-theme-toggle {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 6px 12px !important;
+  border-radius: 999px !important;
+  cursor: pointer;
+}
+.landing-theme-toggle .theme-toggle-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 0 0 52px;
+  width: 52px;
+  height: 28px;
+  padding: 0 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #dce8ee;
+  transition: background-color .28s ease;
+}
+.landing-theme-toggle .theme-toggle-symbol {
+  z-index: 1;
+  display: grid;
+  width: 15px;
+  height: 15px;
+  place-items: center;
+  color: #526b7b;
+  transition: color .25s ease, opacity .25s ease;
+}
+.landing-theme-toggle .theme-toggle-symbol svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.landing-theme-toggle .theme-toggle-thumb {
+  position: absolute;
+  z-index: 2;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(16,32,42,.2);
+  transform: translateX(0);
+  transition: transform .32s cubic-bezier(.2,.8,.2,1), background-color .25s ease, box-shadow .25s ease;
+}
+html[data-theme="escuro"] .landing-theme-toggle .theme-toggle-track {
+  background: #344b5b;
+}
+html[data-theme="escuro"] .landing-theme-toggle .theme-toggle-thumb {
+  transform: translateX(24px);
+  background: #d6a85d;
+  box-shadow: 0 1px 5px rgba(0,0,0,.3);
+}
+html[data-theme="claro"] .landing-theme-toggle .theme-toggle-sun { color: #8a5a12; }
+html[data-theme="claro"] .landing-theme-toggle .theme-toggle-moon { color: #8b9ba5; }
+html[data-theme="escuro"] .landing-theme-toggle .theme-toggle-sun { color: #a9bac5; }
+html[data-theme="escuro"] .landing-theme-toggle .theme-toggle-moon { color: #fff3d8; }
+.landing-theme-toggle .theme-toggle-label {
+  min-width: 38px;
+  font-size: .76rem;
+  font-weight: 650;
+}
+.landing-theme-toggle:focus-visible {
+  outline: 2px solid var(--sgt-color-focus);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-theme-toggle .theme-toggle-track,
+  .landing-theme-toggle .theme-toggle-thumb,
+  .landing-theme-toggle .theme-toggle-symbol {
+    transition: none !important;
+  }
+}
