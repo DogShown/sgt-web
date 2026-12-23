@@ -199,7 +199,7 @@ export default function Dashboard({ onNavigateTasks }) {
           <div className="dashboard-state-message" role="status">Carregando suas tarefas...</div>
         ) : resumo.destaques.length === 0 ? (
           <div className="dashboard-state-message dashboard-state-empty">
-            <span className="dashboard-empty-mark" aria-hidden="true">✓</span>
+            <span className="dashboard-empty-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18m-13 5h3" /></svg></span>
             <div>
               <strong>Nenhum prazo próximo por enquanto.</strong>
               <p>Quando você cadastrar tarefas com prazo, elas aparecerão aqui.</p>
