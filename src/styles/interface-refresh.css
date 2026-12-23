@@ -1652,3 +1652,44 @@ html[data-theme="escuro"] .dashboard-quick-access button { color: #10202a; }
   .dashboard-quick-access button { transition: none; }
   .dashboard-quick-access button:hover { transform: none; }
 }
+
+
+/* Use the same icon-only sliding theme switch from the landing page
+   throughout the authenticated application. */
+.app-theme-toggle {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 42px !important;
+  min-width: 42px;
+  min-height: 40px !important;
+  height: 40px;
+  padding: 6px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  color: var(--sgt-color-text) !important;
+  background: transparent !important;
+  cursor: pointer;
+}
+.app-theme-toggle .theme-toggle-label { display: none !important; }
+.sidebar-user .app-theme-toggle {
+  width: 42px !important;
+  min-width: 42px;
+  min-height: 40px !important;
+  padding: 6px !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+.sidebar-user .app-theme-toggle:hover { background: var(--sgt-color-surface-hover) !important; }
+.app-theme-toggle:focus-visible {
+  outline: 2px solid var(--sgt-color-focus);
+  outline-offset: 3px;
+}
+@media (max-width: 720px) {
+  .sidebar-user .app-theme-toggle {
+    width: 42px !important;
+    min-height: 40px !important;
+    padding: 6px !important;
+  }
+}
