@@ -1,26 +1,56 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { tarefaService } from '../services/tarefaService';
-import logo from '../assets/logo.jpg';
 
-const formatarData = (data) => {
-  if (!data) return 'Sem prazo';
-  const [ano, mes, dia] = data.split('-');
-  if (!ano || !mes || !dia) return data;
-  return new Date(Number(ano), Number(mes) - 1, Number(dia)).toLocaleDateString('pt-BR');
-};
+const STATUS_CONCLUIDOS = ['CONCLUIDA', 'CONCLUIDA_NO_PRAZO', 'CONCLUIDA_COM_ATRASO'];
+const STATUS_ABERTOS = ['PENDENTE', 'NAO_INICIADO', 'NAO_INICIADA', 'EM_ANDAMENTO', 'ANDAMENTO'];
 
 const inicioDoDia = () => {
-  const hoje = new Date();
-  hoje.setHours(0, 0, 0, 0);
-  return hoje;
+  const data = new Date();
+  data.setHours(0, 0, 0, 0);
+  return data;
 };
 
-export default function Dashboard() {
+const dataLocal = (valor) => {
+  if (!valor) return null;
+  const [ano, mes, dia] = valor.split('-').map(Number);
+  if (!ano || !mes || !dia) return null;
+  return new Date(ano, mes - 1, dia);
+};
+
+const formatarData = (valor) => {
+  const data = dataLocal(valor);
+  return data
+    ? data.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }).replace('.', '')
+    : 'Sem prazo';
+};
+
+const diferencaEmDias = (data, hoje) => Math.round((data - hoje) / 86400000);
+
+const textoPrazo = (valor, hoje) => {
+  const data = dataLocal(valor);
+  if (!data) return 'Sem prazo';
+  const diferenca = diferencaEmDias(data, hoje);
+  if (diferenca < 0) return 'Atrasada há ' + Math.abs(diferenca) + ' ' + (Math.abs(diferenca) === 1 ? 'dia' : 'dias');
+  if (diferenca === 0) return 'Vence hoje';
+  if (diferenca === 1) return 'Vence amanhã';
+  if (diferenca <= 7) return 'Em ' + diferenca + ' dias';
+  return formatarData(valor);
+};
+
+const saudacaoAtual = () => {
+  const hora = new Date().getHours();
+  if (hora < 12) return 'Bom dia';
+  if (hora < 18) return 'Boa tarde';
+  return 'Boa noite';
+};
+
+const nomeCurto = (nome) => (nome || '').trim().split(/\s+/)[0];
+
+export default function Dashboard({ onNavigateTasks }) {
   const usuario = JSON.parse(localStorage.getItem('sgt_user') || '{}');
   const [tarefas, setTarefas] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState('');
-  const [periodo, setPeriodo] = useState('mes');
 
   const carregarTarefas = async () => {
     try {
@@ -28,8 +58,8 @@ export default function Dashboard() {
       setCarregando(true);
       const dados = await tarefaService.listarPorUsuario();
       setTarefas(Array.isArray(dados) ? dados : []);
-    } catch (error) {
-      setErro('Não foi possível carregar os dados do dashboard.');
+    } catch {
+      setErro('Não foi possível carregar suas tarefas. Tente novamente.');
     } finally {
       setCarregando(false);
     }
@@ -39,138 +69,146 @@ export default function Dashboard() {
     carregarTarefas();
   }, []);
 
-  const metricas = useMemo(() => {
+  const resumo = useMemo(() => {
     const hoje = inicioDoDia();
-    const inicioPeriodo = periodo === 'mes'
-      ? new Date(hoje.getFullYear(), hoje.getMonth(), 1)
-      : new Date(hoje.getFullYear(), hoje.getMonth() - 5, 1);
-    const fimPeriodo = periodo === 'mes'
-      ? new Date(hoje.getFullYear(), hoje.getMonth() + 1, 0)
-      : new Date(hoje.getFullYear(), hoje.getMonth() + 1, 0);
-    const tarefasDoPeriodo = tarefas.filter((tarefa) => {
-      if (!tarefa.dataEntrega) return false;
-      const [ano, mes, dia] = tarefa.dataEntrega.split('-').map(Number);
-      const dataEntrega = new Date(ano, mes - 1, dia);
-      return dataEntrega >= inicioPeriodo && dataEntrega <= fimPeriodo;
+    const concluidas = tarefas.filter((tarefa) => STATUS_CONCLUIDOS.includes((tarefa.status || '').toUpperCase()));
+    const abertas = tarefas.filter((tarefa) => STATUS_ABERTOS.includes((tarefa.status || '').toUpperCase()));
+    const atrasadas = abertas.filter((tarefa) => {
+      const data = dataLocal(tarefa.dataEntrega);
+      return data && data < hoje;
     });
-    const concluidas = tarefasDoPeriodo.filter((tarefa) => ['CONCLUIDA', 'CONCLUIDA_NO_PRAZO', 'CONCLUIDA_COM_ATRASO'].includes(tarefa.status));
-    const pendentes = tarefasDoPeriodo.filter((tarefa) => tarefa.status === 'PENDENTE');
-    const atrasadas = pendentes.filter((tarefa) => {
-      if (!tarefa.dataEntrega) return false;
-      const [ano, mes, dia] = tarefa.dataEntrega.split('-').map(Number);
-      return new Date(ano, mes - 1, dia) < hoje;
-    });
-    const taxa = tarefas.length ? Math.round((concluidas.length / tarefas.length) * 100) : 0;
-    const categorias = tarefasDoPeriodo.reduce((acc, tarefa) => {
-      const categoria = tarefa.categoria || 'Outras';
-      acc[categoria] = (acc[categoria] || 0) + 1;
-      return acc;
-    }, {});
-    const proximas = tarefasDoPeriodo
-      .filter((tarefa) => tarefa.status === 'PENDENTE' && tarefa.dataEntrega)
-      .sort((a, b) => a.dataEntrega.localeCompare(b.dataEntrega))
-      .slice(0, 5);
 
-    return { concluidas: concluidas.length, pendentes: pendentes.length, atrasadas: atrasadas.length, taxa, categorias, proximas };
+    const ordenadas = abertas
+      .filter((tarefa) => tarefa.dataEntrega && dataLocal(tarefa.dataEntrega))
+      .sort((a, b) => {
+        const dataA = dataLocal(a.dataEntrega);
+        const dataB = dataLocal(b.dataEntrega);
+        const atrasoA = dataA < hoje ? 0 : 1;
+        const atrasoB = dataB < hoje ? 0 : 1;
+        return atrasoA - atrasoB || dataA - dataB;
+      });
+
+    const emAtencao = ordenadas.filter((tarefa) => {
+      const data = dataLocal(tarefa.dataEntrega);
+      return data < hoje || diferencaEmDias(data, hoje) <= 7;
+    });
+    const destaques = (emAtencao.length ? emAtencao : ordenadas).slice(0, 4);
+
+    return {
+      concluidas: concluidas.length,
+      abertas: abertas.length,
+      atrasadas: atrasadas.length,
+      destaques
+    };
   }, [tarefas]);
 
-
-  const graficoMensal = useMemo(() => {
-    const meses = Array.from({ length: 6 }, (_, i) => {
-      const data = new Date();
-      data.setMonth(data.getMonth() - (5 - i), 1);
-      return { chave: data.getFullYear() + '-' + String(data.getMonth() + 1).padStart(2, '0'), nome: data.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', ''), total: 0, concluidas: 0 };
-    });
-    tarefas.forEach(tarefa => {
-      const chave = tarefa.dataEntrega ? tarefa.dataEntrega.slice(0, 7) : '';
-      const mes = meses.find(item => item.chave === chave);
-      if (mes) {
-        mes.total += 1;
-        if (['CONCLUIDA', 'CONCLUIDA_NO_PRAZO', 'CONCLUIDA_COM_ATRASO'].includes(tarefa.status)) mes.concluidas += 1;
-      }
-    });
-    return meses;
-  }, [tarefas]);
-
-  const maiorBarra = Math.max(...graficoMensal.map(item => item.total), 1);
-
-  const categoriasOrdenadas = Object.entries(metricas.categorias)
-    .sort(([, quantidadeA], [, quantidadeB]) => quantidadeB - quantidadeA)
-    .slice(0, 4);
-  const maiorCategoria = Math.max(...categoriasOrdenadas.map(([, quantidade]) => quantidade), 1);
+  const primeiroNome = nomeCurto(usuario.nome);
+  const saudacao = saudacaoAtual();
 
   return (
-    <div className="dashboard-page">
-      <header className="dashboard-header">
-        <div>
-          <p className="dashboard-eyebrow">SGT • Sistema de Gestão de Tarefas</p>
-          <h1>Dashboard de desempenho</h1>
-          <p>Visão geral das suas tarefas{usuario.turma ? ` — Turma ${usuario.turma}` : ''}</p>
+    <div className="dashboard-page dashboard-overview">
+      <header className="dashboard-welcome">
+        <div className="dashboard-welcome-copy">
+          <p className="dashboard-eyebrow">SUA ROTINA ACADÊMICA</p>
+          <h1>{saudacao}{primeiroNome ? ', ' + primeiroNome : ''}!</h1>
+          <p>Vamos deixar suas atividades em dia? Aqui está o que merece sua atenção.</p>
         </div>
-
-        <div className="period-toggle" role="group" aria-label="Período do dashboard">
-          <button type="button" aria-pressed={periodo === 'mes'} className={periodo === 'mes' ? 'active' : ''} onClick={() => setPeriodo('mes')}>Mês</button>
-          <button type="button" aria-pressed={periodo === 'semestre'} className={periodo === 'semestre' ? 'active' : ''} onClick={() => setPeriodo('semestre')}>Semestre</button>
-        </div>
+        {usuario.turma && <span className="dashboard-class">{usuario.turma}</span>}
       </header>
 
-      {erro && <div className="dashboard-alert">{erro}</div>}
+      {erro && (
+        <div className="dashboard-alert" role="alert">
+          <span>{erro}</span>
+          <button type="button" onClick={carregarTarefas}>Tentar novamente</button>
+        </div>
+      )}
 
-      <section className="dashboard-stats">
-        <article className="stat-card"><span className="stat-card-icon success" aria-hidden="true">✓</span><span className="stat-label">Concluídas</span><strong>{carregando ? '—' : metricas.concluidas}</strong><span className="stat-helper">tarefas finalizadas</span></article>
-        <article className="stat-card"><span className="stat-card-icon accent" aria-hidden="true">◷</span><span className="stat-label">Pendentes</span><strong>{carregando ? '—' : metricas.pendentes}</strong><span className="stat-helper">aguardando conclusão</span></article>
-        <article className="stat-card stat-card-warning"><span className="stat-card-icon warning" aria-hidden="true">!</span><span className="stat-label">Atrasadas</span><strong>{carregando ? '—' : metricas.atrasadas}</strong><span className="stat-helper">prazo já ultrapassado</span></article>
-        <article className="stat-card stat-card-accent"><span className="stat-card-icon accent" aria-hidden="true">↗</span><span className="stat-label">Taxa de conclusão</span><strong>{carregando ? '—' : `${metricas.taxa}%`}</strong><span className="stat-helper">{periodo === 'mes' ? 'visão atual' : 'visão do semestre'}</span></article>
+      <section className="dashboard-summary" aria-labelledby="dashboard-summary-title" aria-busy={carregando}>
+        <div className="dashboard-section-heading">
+          <div>
+            <p className="dashboard-section-kicker">ACOMPANHAMENTO</p>
+            <h2 id="dashboard-summary-title">Como está sua organização?</h2>
+          </div>
+          {!carregando && <span className="dashboard-total">{tarefas.length} {tarefas.length === 1 ? 'tarefa no total' : 'tarefas no total'}</span>}
+        </div>
+
+        <div className="dashboard-metrics">
+          <article className="dashboard-metric dashboard-metric-completed">
+            <span className="dashboard-metric-label">Concluídas</span>
+            <strong>{carregando ? '—' : resumo.concluidas}</strong>
+            <span className="dashboard-metric-note">Atividades finalizadas</span>
+          </article>
+          <article className="dashboard-metric">
+            <span className="dashboard-metric-label">Em aberto</span>
+            <strong>{carregando ? '—' : resumo.abertas}</strong>
+            <span className="dashboard-metric-note">Aguardando conclusão</span>
+          </article>
+          <article className={'dashboard-metric ' + (resumo.atrasadas > 0 ? 'dashboard-metric-overdue' : '')}>
+            <span className="dashboard-metric-label">Atrasadas</span>
+            <strong>{carregando ? '—' : resumo.atrasadas}</strong>
+            <span className="dashboard-metric-note">Precisam de atenção</span>
+          </article>
+        </div>
       </section>
 
-
-      <section className="dashboard-card dashboard-performance">
-        <div className="card-heading">
-          <div><h2>Desempenho recente</h2><p>Tarefas organizadas nos últimos seis meses</p></div>
-          <span className="chart-caption">Concluídas / totais</span>
+      <section className="dashboard-priorities" aria-labelledby="dashboard-priorities-title" aria-busy={carregando}>
+        <div className="dashboard-section-heading">
+          <div>
+            <p className="dashboard-section-kicker">SEU PRÓXIMO PASSO</p>
+            <h2 id="dashboard-priorities-title">Prazos que merecem atenção</h2>
+            <p className="dashboard-section-description">Tarefas atrasadas e atividades com entrega nos próximos dias.</p>
+          </div>
+          <button className="dashboard-text-link" type="button" onClick={onNavigateTasks}>
+            Ver todas as tarefas <span aria-hidden="true">→</span>
+          </button>
         </div>
-        <div className="performance-chart" aria-label="Gráfico de tarefas por mês">
-          {graficoMensal.map(item => (
-            <div className="performance-column" key={item.chave}>
-              <div className="performance-value">{item.total}</div>
-              <div className="performance-track">
-                <span className="performance-bar" style={{ height: (item.total / maiorBarra) * 100 + '%' }} />
-                {item.total > 0 && <span className="performance-completed" style={{ height: (item.concluidas / item.total) * 100 + '%' }} />}
-              </div>
-              <span className="performance-month">{item.nome}</span>
+
+        {carregando ? (
+          <div className="dashboard-state-message" role="status">Carregando suas tarefas...</div>
+        ) : resumo.destaques.length === 0 ? (
+          <div className="dashboard-state-message dashboard-state-empty">
+            <span className="dashboard-empty-mark" aria-hidden="true">✓</span>
+            <div>
+              <strong>Nenhum prazo próximo por enquanto.</strong>
+              <p>Quando você cadastrar tarefas com prazo, elas aparecerão aqui.</p>
             </div>
-          ))}
-        </div>
+          </div>
+        ) : (
+          <ul className="dashboard-deadline-list">
+            {resumo.destaques.map((tarefa) => {
+              const hoje = inicioDoDia();
+              const data = dataLocal(tarefa.dataEntrega);
+              const atrasada = data && data < hoje;
+              const prioridade = (tarefa.prioridade || 'MEDIA').toUpperCase();
+              const prioridadeLabel = { ALTA: 'Prioridade alta', MEDIA: 'Prioridade média', BAIXA: 'Prioridade baixa' }[prioridade] || 'Prioridade média';
+
+              return (
+                <li className={'dashboard-deadline-item ' + (atrasada ? 'is-overdue' : '')} key={tarefa.id}>
+                  <span className="dashboard-deadline-indicator" aria-hidden="true" />
+                  <div className="dashboard-deadline-main">
+                    <strong>{tarefa.titulo || 'Tarefa sem título'}</strong>
+                    <span>{tarefa.categoria || 'Outras'} <span aria-hidden="true">·</span> {prioridadeLabel}</span>
+                  </div>
+                  <div className="dashboard-deadline-date">
+                    <strong>{textoPrazo(tarefa.dataEntrega, hoje)}</strong>
+                    <time dateTime={tarefa.dataEntrega}>{formatarData(tarefa.dataEntrega)}</time>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </section>
 
-      <section className="dashboard-grid">
-        <article className="dashboard-card">
-          <div className="card-heading"><div><h2>Distribuição das tarefas</h2><p>Suas tarefas por categoria</p></div></div>
-          {carregando ? <p className="dashboard-empty">Carregando dados...</p> :
-            categoriasOrdenadas.length === 0 ? <p className="dashboard-empty">Você ainda não possui tarefas cadastradas.</p> :
-            <div className="category-chart">
-              {categoriasOrdenadas.map(([categoria, quantidade]) => (
-                <div className="category-row" key={categoria}>
-                  <div className="category-row-label"><span>{categoria}</span><strong>{quantidade}</strong></div>
-                  <div className="category-bar"><span style={{ width: `${(quantidade / maiorCategoria) * 100}%` }} /></div>
-                </div>
-              ))}
-            </div>}
-        </article>
-
-        <article className="dashboard-card">
-          <div className="card-heading"><div><h2>Próximas tarefas</h2><p>Priorize o que precisa da sua atenção</p></div></div>
-          {carregando ? <p className="dashboard-empty">Carregando...</p> :
-            metricas.proximas.length === 0 ? <p className="dashboard-empty">Nenhuma tarefa pendente com prazo.</p> :
-            <div className="upcoming-list">
-              {metricas.proximas.map((tarefa) => (
-                <div className="upcoming-item" key={tarefa.id}>
-                  <div><strong>{tarefa.titulo}</strong><span>{tarefa.categoria || 'Outras'}</span></div>
-                  <time dateTime={tarefa.dataEntrega}>{formatarData(tarefa.dataEntrega)}</time>
-                </div>
-              ))}
-            </div>}
-        </article>
+      <section className="dashboard-quick-access" aria-label="Acesso rápido">
+        <div>
+          <p className="dashboard-section-kicker">CONTINUE DE ONDE PAROU</p>
+          <h2>Precisa organizar outra atividade?</h2>
+          <p>Consulte suas tarefas, acompanhe os status e mantenha seus prazos em ordem.</p>
+        </div>
+        <button type="button" onClick={onNavigateTasks}>
+          Ir para minhas tarefas <span aria-hidden="true">→</span>
+        </button>
       </section>
     </div>
   );
