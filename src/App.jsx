@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import Login from './components/Login';
+import RecuperarSenha from './components/RecuperarSenha';
+import RedefinirSenha from './components/RedefinirSenha';
 import Cadastro from './components/Cadastro';
 import Home from './components/Home';
 import Membros from './components/Membros';
@@ -45,7 +47,8 @@ const titulosAbas = {
 
 export default function App() {
   const [usuarioLogado, setUsuarioLogado] = useState(null);
-  const [telaPublica, setTelaPublica] = useState('home');
+  const [tokenRecuperacao] = useState(() => new URLSearchParams(window.location.search).get('recuperar') || '');
+  const [telaPublica, setTelaPublica] = useState(() => tokenRecuperacao ? 'redefinir-senha' : 'home');
   const [abaAtiva, setAbaAtiva] = useState('dashboard');
   const [verificandoSessao, setVerificandoSessao] = useState(true);
   const [tema, setTema] = useState(() => localStorage.getItem('sgt_theme') || 'escuro');
@@ -134,6 +137,22 @@ export default function App() {
           <Login
             onLoginSucesso={handleLoginSucesso}
             onCadastro={() => setTelaPublica('cadastro')}
+            onVoltarHome={() => setTelaPublica('home')}
+            onEsqueciSenha={() => setTelaPublica('recuperar-senha')}
+          />
+        )}
+
+        {telaPublica === 'recuperar-senha' && (
+          <RecuperarSenha
+            onVoltarLogin={() => setTelaPublica('login')}
+            onVoltarHome={() => setTelaPublica('home')}
+          />
+        )}
+
+        {telaPublica === 'redefinir-senha' && (
+          <RedefinirSenha
+            token={tokenRecuperacao}
+            onVoltarLogin={() => setTelaPublica('login')}
             onVoltarHome={() => setTelaPublica('home')}
           />
         )}
