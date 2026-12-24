@@ -64,6 +64,11 @@ export default function App() {
 
   useEffect(() => {
     const verificarSessao = async () => {
+      if (tokenRecuperacao) {
+        setVerificandoSessao(false);
+        return;
+      }
+
       const token = sessionStorage.getItem('sgt_token') || localStorage.getItem('sgt_token');
       if (!token) {
         setVerificandoSessao(false);
