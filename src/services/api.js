@@ -7,9 +7,9 @@ const api = axios.create({
   },
 });
 
-// Injeta o token do usuário logado em todas as requisições ativas
+// Sessões temporárias ficam no sessionStorage; sessões persistentes no localStorage.
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('sgt_token');
+  const token = sessionStorage.getItem('sgt_token') || localStorage.getItem('sgt_token');
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
