@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { loginService } from '../services/loginServices';
 import logo from '../assets/logocanuflada.jpg';
 
-export default function Login({ onLoginSucesso, onCadastro, onVoltarHome }) {
+export default function Login({ onLoginSucesso, onCadastro, onVoltarHome, onEsqueciSenha }) {
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
   const [lembrarDeMim, setLembrarDeMim] = useState(false);
@@ -76,7 +76,7 @@ export default function Login({ onLoginSucesso, onCadastro, onVoltarHome }) {
                 />
                 <span>Lembrar de mim</span>
               </label>
-              <button type="button" className="forgot-link" disabled>Esqueci minha senha</button>
+              <button type="button" className="forgot-link" onClick={onEsqueciSenha}>Esqueci minha senha</button>
             </div>
             <button className="btn-primary btn-full" type="submit" disabled={enviando} aria-busy={enviando}>{enviando ? 'Entrando...' : 'Entrar'}</button>
           </form>
