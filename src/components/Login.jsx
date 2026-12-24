@@ -5,6 +5,7 @@ import logo from '../assets/logocanuflada.jpg';
 export default function Login({ onLoginSucesso, onCadastro, onVoltarHome }) {
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
+  const [lembrarDeMim, setLembrarDeMim] = useState(false);
   const [erro, setErro] = useState('');
   const [enviando, setEnviando] = useState(false);
 
@@ -14,9 +15,14 @@ export default function Login({ onLoginSucesso, onCadastro, onVoltarHome }) {
     setEnviando(true);
 
     try {
-      const usuario = await loginService.login(email, senha);
-      localStorage.setItem('sgt_token', usuario.token);
-      localStorage.setItem('sgt_user', JSON.stringify({
+      const usuario = await loginService.login(email, senha, lembrarDeMim);
+      const armazenamentoPrincipal = lembrarDeMim ? localStorage : sessionStorage;
+      const armazenamentoSecundario = lembrarDeMim ? sessionStorage : localStorage;
+
+      armazenamentoSecundario.removeItem('sgt_token');
+      armazenamentoSecundario.removeItem('sgt_user');
+      armazenamentoPrincipal.setItem('sgt_token', usuario.token);
+      armazenamentoPrincipal.setItem('sgt_user', JSON.stringify({
         id: usuario.id,
         nome: usuario.nome,
         email: usuario.email,
@@ -61,7 +67,17 @@ export default function Login({ onLoginSucesso, onCadastro, onVoltarHome }) {
           <form onSubmit={handleSubmit} aria-busy={enviando}>
             <label className="form-field"><span>E-mail</span><input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required /></label>
             <label className="form-field"><span>Senha</span><input type="password" value={senha} onChange={(e) => setSenha(e.target.value)} autoComplete="current-password" required /></label>
-            <div className="form-options"><label><input type="checkbox" /> <span>Lembrar de mim</span></label><button type="button" className="forgot-link" disabled>Esqueci minha senha</button></div>
+            <div className="form-options">
+              <label>
+                <input
+                  type="checkbox"
+                  checked={lembrarDeMim}
+                  onChange={(event) => setLembrarDeMim(event.target.checked)}
+                />
+                <span>Lembrar de mim</span>
+              </label>
+              <button type="button" className="forgot-link" disabled>Esqueci minha senha</button>
+            </div>
             <button className="btn-primary btn-full" type="submit" disabled={enviando} aria-busy={enviando}>{enviando ? 'Entrando...' : 'Entrar'}</button>
           </form>
 
