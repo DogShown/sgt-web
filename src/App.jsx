@@ -61,7 +61,7 @@ export default function App() {
 
   useEffect(() => {
     const verificarSessao = async () => {
-      const token = localStorage.getItem('sgt_token');
+      const token = sessionStorage.getItem('sgt_token') || localStorage.getItem('sgt_token');
       if (!token) {
         setVerificandoSessao(false);
         return;
@@ -86,18 +86,21 @@ export default function App() {
   }, []);
 
   const handleLoginSucesso = () => {
-    const user = localStorage.getItem('sgt_user');
+    const user = sessionStorage.getItem('sgt_user') || localStorage.getItem('sgt_user');
     if (user) setUsuarioLogado(JSON.parse(user));
   };
 
   const handleUsuarioAtualizado = (usuarioAtualizado) => {
-    localStorage.setItem('sgt_user', JSON.stringify(usuarioAtualizado));
+    const armazenamento = sessionStorage.getItem('sgt_token') ? sessionStorage : localStorage;
+    armazenamento.setItem('sgt_user', JSON.stringify(usuarioAtualizado));
     setUsuarioLogado(usuarioAtualizado);
   };
 
   const handleLogout = () => {
     localStorage.removeItem('sgt_token');
     localStorage.removeItem('sgt_user');
+    sessionStorage.removeItem('sgt_token');
+    sessionStorage.removeItem('sgt_user');
     setUsuarioLogado(null);
     setAbaAtiva('dashboard');
     setTelaPublica('home');
